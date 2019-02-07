@@ -1,3 +1,5 @@
+[**HOME**](Home) » [**MP4Box**](MP4Box) » BT
+
 # BT Format
 
 BT stands for BIFS Text and is an exact textual representation of the MPEG-4 BIFS scene. Its syntax is the same as the VRML/X3D (.wrl and .x3dv files) ones for the scene description part, and it has been extended for other MPEG-4 tools (OD, OCI, IPMP).
@@ -16,16 +18,18 @@ There are 3 major parts in a BT file:
 
 The syntax of BIFS/OD commands in BT has been enhanced to enable animation stream and scalable description encodings. The new elements are placed at the access unit declaration 'AT TIMING' element:
 
-*   'RAP' element: specifies the following access unit is a random access points. This is needed because MP4Box cannot currently compute the scene random access state per stream. Note however that the first access unit of any systems stream is considered as a random access point
-*   'IN' element: specifies the following access unit happens in the stream of given ID.
+*   '`RAP`' element: specifies the following access unit is a random access points. This is needed because MP4Box cannot currently compute the scene random access state per stream. Note however that the first access unit of any systems stream is considered as a random access point
+*   '`IN`' element: specifies the following access unit happens in the stream of given ID.
 
 For example, `RAP AT 1000 IN 20 { ... }` means that the access unit is a random access point, its timing is 1000 (in stream timescale) and it happens in stream whose ES\_ID is 20.
 
-The syntax of the 'AT TIMING' element has been extended to support differential timing to enable authors to specify relative time between commands rather than absolute timing. The differential timing is signaled by using a capital D before the timing itself. For example, `AT D2000 { ... }` means that this access unit occurs 2000 time ticks after the preceding access unit.
+The syntax of the '`AT TIMING`' element has been extended to support differential timing to enable authors to specify relative time between commands rather than absolute timing. The differential timing is signaled by using a capital D before the timing itself. For example, `AT D2000 { ... }` means that this access unit occurs 2000 time ticks after the preceding access unit.
 
 ## Importing media with MP4Box and BT
 
-MP4Box uses a specific descriptor for stream importing called MuxInfo. This descriptor is not normative (although used by MP4Tool and all tools from MPEG-4 Systems Reference Software). It is never encoded in the file. The modifications made to this descriptor are backward compatible with other tools using this descriptor. The current syntax is:
+MP4Box uses a specific descriptor for stream importing called MuxInfo. This descriptor is not normative (although used by MP4Tool and all tools from MPEG-4 Systems Reference Software). It is never encoded in the file. The modifications made to this descriptor are backward compatible with other tools using this descriptor. 
+
+The current syntax is:
 
 ```
 
@@ -60,13 +64,13 @@ fontNode
 
 ### Semantics :
 
-`fileName` : specifies location of stream to import. Optional for BIFS/OD streams, required for others. Supported formats are the same as those supported by [MP4Box](http://gpac.sourceforge.net/doc_mp4box.php):
+`fileName` : specifies location of stream to import. Optional for BIFS/OD streams, required for others. Supported formats are the same as those supported by MP4Box:
 
-*   AVI, MPEG: syntax "src\_filename" if only one video in movie, otherwise "src\_filename#audio", "src\_filename#video".
-*   MP3, AAC-ADTS, JPG, PNG, SRT, SUB: syntax "src\_filename".
-*   [NHNT](http://gpac.sourceforge.net/doc_nhnt.php): syntax "src\_filename" where fileName is either the ".nhnt" or the ".media" file of the NHNT source.
-*   [NHML](http://gpac.sourceforge.net/doc_nhnt.php#NHML): fileName must be the NHML source file.
-*   IsoMedia (MP4/3GP): syntax "src\_filename" if only one track in file, "src\_filename#trackID" where TrackID is the ID of the track to import from src\_filename.
+*   AVI, MPEG: syntax `src_filename` if only one video in movie, otherwise `src_filename#audio`, `src_filename#video`.
+*   MP3, AAC-ADTS, JPG, PNG, SRT, SUB: syntax `src_filename`.
+*   [[NHNT|NHMT Format]]: syntax `src_filename` where fileName is either the ".nhnt" or the ".media" file of the NHNT source.
+*   [[NHML|NHML Format]]: fileName must be the NHML source file.
+*   IsoMedia (MP4/3GP): syntax `src_filename` if only one track in file, `src_filename#trackID` where TrackID is the ID of the track to import from `src_filename`.
 
 `streamFormat` : optional, one of "AVI", "MP3", "JPEG", "PNG", "MP4", "NHNT", "SRT" depending on input type. This should not be needed as MP4Box uses the file extension to figure out the media format, it is kept for old BT compatibility.
 
@@ -90,5 +94,6 @@ fontNode
 
 `textNode, fontNode` : required string identifier for SRT importing, ignored for other streams. SRT importing is done by creating a BIFS animation stream carrying the text and fonts modifications (sample available in regression test suite).
 
-*   The textNode shall be the DEF identifier of the text node to modify (it can be a proto, but then it MUST have an MFString field named "string")
-*   The fontNode may be ignored. If set, it shall be the DEF identifier of the font node to modify (it can be a proto, but then it MUST have an SFString field named "style")
+*   The `textNode` shall be the DEF identifier of the text node to modify (it can be a proto, but then it MUST have an MFString field named "string")
+*   The `fontNode` may be ignored. If set, it shall be the DEF identifier of the font node to modify (it can be a proto, but then it MUST have an SFString field named "style")
+

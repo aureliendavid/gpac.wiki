@@ -1,4 +1,5 @@
-# MP4Box tips and tricks with BT and XMT
+[**HOME**](Home) » [**MP4Box**](MP4Box) » BT and XMT tips
+
 
 ## Minimal Stream Descriptors for MP4Box (BT and XMT)
 
@@ -42,9 +43,7 @@ MP4Box can use simple macros in BT in order to help authoring. **A BT (or WRL) 
 The macro must be defined on a single line as follows:
 
 ```
-
 #define MACRO_NAME REP LAC E MENT STR ING
-
 ```
 
 The BT parser will simply replace any occurence of the macro by its value.
@@ -52,25 +51,18 @@ The BT parser will simply replace any occurence of the macro by its value.
 Here is an example of a BT macro:
 
 ```
-
 #define MYAPP Appearance { material Material2D { emissiveColor 1 0 0 filled TRUE} }
 #define MYCOORDS 200 20
 
 Transform2D {
 
-translation MYCOORDS
+    translation MYCOORDS
 
-children [
-
-Shape {
-
-appearance MYAPP
-
-geometry Rectangle { size 20 20 }
-
+    children [
+        Shape {
+            appearance MYAPP
+            geometry Rectangle { size 20 20 }
+        }
+    ]
 }
-
-]
-}
-
 ```

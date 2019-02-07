@@ -35,6 +35,13 @@
 [[EBU-TTD|EBU-TTD support in GPAC]]  
 
 
+**Scene coding**
+
+[[BIFS Textual Format|MPEG-4 BIFS Textual Format]]  
+[[XMT Format|MPEG-4 XMT Format]]    
+[[Scene Commands|MPEG-4 Scene Commands]]   
+[[BT and XMT tips|MP4Box tips and tricks with BT and XMT]]    
+
 
 **Misc Formats**
 
