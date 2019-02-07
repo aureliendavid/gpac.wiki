@@ -1,26 +1,35 @@
-Dear adaptive streaming followers, Many of you reported issues when packaging your encoded content to respectively HLS or MPEG-DASH using GPAC (resp. the MP42TS and [MP4Box](https://gpac.wp.imt.fr/mp4box/) tools). Most of the time, this is due to misalignment of key-frames across the different encoded qualities. In this article, we are going to show how to check key-frame alignment. **A packager like MP4Box doesn't re-encode your content** MP4Box does two things for you:
+When packaging encoded content for DASH, a lot of issues come from misalignment of key-frames across the different encoded qualities. This page describes how to check key-frame alignment. 
 
-1.  Import: It understands your media to import it to the MP4 container. For example: 'MP4Box -add video.h264 -add audio.aac av.mp4' When MP4Box doesn't understand the format, you may want to specify manually this step with [NHML](http://gpac.io/mp4box/media-import/nhml-format/).
-2.  Manipulates: MP4Box manipulates the MP4 container (e.g. edit, fragment, cut, dash, encrypt, etc.). One key feature of the MP4 container is the ability to manipulate content without any knowledge about the content format. Theoretically it means that MP4Box can package some MPEG-DASH content even for a codec it wouldn't know.
+**A packager like MP4Box doesn't re-encode your content** 
 
-**But in any case MP4Box does not re-encode the content.** For that, please use an encoder (such as FFmpeg - see references at the end of the article). It is your responsibility, as the content editor, to feed MP4Box with some appropriate content at the encoder level. If your content is not prepared correctly, MP4Box works on a best-effort basis and may (or may not) do its job. MP4Box may or may not print warnings. But some players (like [dash.js](https://github.com/Dash-Industry-Forum/dash.js) for MPEG-DASH) may [silently fail with the packaged content](https://github.com/gpac/gpac/issues/215). **Command-line to get quick summary of key-frames intervals**
+MP4Box does two things for you:
+
+1.  Import: It understands your media to import it to the MP4 container. For example: `MP4Box -add video.h264 -add audio.aac av.mp4`   
+ When MP4Box doesn't understand the format, you may want to specify manually this step with [[NHML|NHML Format]].
+ 
+2.  Manipulates: MP4Box manipulates the MP4 container (e.g. edit, fragment, cut, dash, encrypt, etc.).  
+ One key feature of the MP4 container is the ability to manipulate content without any knowledge about the content format. Theoretically it means that MP4Box can package some MPEG-DASH content even for a codec it would not know.
+
+**But in any case MP4Box does not re-encode the content.** For that, please use an encoder (such as FFmpeg - see references at the end of the article). It is your responsibility, as the content editor, to feed MP4Box with some appropriate content at the encoder level. If your content is not prepared correctly, MP4Box works on a best-effort basis and may (or may not) do its job. MP4Box may or may not print warnings. But some players (like [dash.js](https://github.com/Dash-Industry-Forum/dash.js) for MPEG-DASH) may [silently fail with the packaged content](https://github.com/gpac/gpac/issues/215). 
+
+####Command-line to get quick summary of key-frames intervals
 
 ```
 $ MP4Box -info TRACK_ID source1.mp4 2>&1 | grep GOP
-
 ```
 
-You will get the average key-frame interval computed for the track with ID TRACK\_ID:
+You will get the average key-frame interval computed for the track with ID `TRACK_ID`:
 
 ```
 Average GOP length: 25 samples
 ```
 
-Having different numbers for the average GOP length on different files mean that your GOP size differ and key-frames won't be aligned across various qualities: you will have to re-encode. However there may be cases where the average GOP length is the same, but slight variations may occur resulting in misalignment when DASHing. **Command-line to get complete key-frames list and indexes to check alignment**
+Having different numbers for the average GOP length on different files mean that your GOP size differ and key-frames won't be aligned across various qualities: you will have to re-encode. However there may be cases where the average GOP length is the same, but slight variations may occur resulting in misalignment when DASHing. 
+
+####Command-line to get complete key-frames list and indexes to check alignment
 
 ```
 $ MP4Box -std -diso source1.mp4 2>&1 | grep SyncSampleEntry > 1.txt
-
 ```
 
 You'll get:
