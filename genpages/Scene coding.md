@@ -1,1 +1,0 @@
-MPEG-4 Systems scene coding and media packaging with MP4Box requires the use of textual description of the scene. MP4Box relies on standard MPEG-4 descriptions but defines its own extensions for media multiplexing.

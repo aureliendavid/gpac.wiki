@@ -1,1 +1,0 @@
-MP4Box can natively import many multimedia formats (AVI, MP3, ...) into ISO files. For non-natively supported media formats, MP4Box defines two generic multiplexing languages: a [binary format NHNT](https://gpac.wp.imt.fr/mp4box/media-import/nhnt-format/) and a more powerful [XML language called NHML](https://gpac.wp.imt.fr/mp4box/media-import/nhml-format/).
