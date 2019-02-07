@@ -11,13 +11,11 @@ An `OMATrack` element may have children describing the optional textual headers
 ## XML Syntax
 
 ```
-
 <OMADRM>
-<OMATrack trackID="..." key="..." selectiveType="..." rightsIssuerURL="..." contentID="..." transactionID="..." >
-<OMATextHeader>textual header</OMATextHeader>
-</OMATrack>
+    <OMATrack trackID="..." key="..." selectiveType="..." rightsIssuerURL="..." contentID="..." transactionID="..." >
+        <OMATextHeader>textual header</OMATextHeader>
+    </OMATrack>
 </OMADRM>
-
 ```
 
 ## Semantics

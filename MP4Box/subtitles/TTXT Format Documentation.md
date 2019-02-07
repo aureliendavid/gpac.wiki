@@ -1,3 +1,5 @@
+[**HOME**](Home) » [**MP4Box**](MP4Box) » [**Subtitles**](Subtitling-with-GPAC) » TTXT
+
 # Foreword
 
 The 3GPP consortium has defined a standard for text streaming, independent of any scene description such as SMIL, SVG or BIFS: 3GPP Timed Text. MP4Box supports this standard and uses its own textual format to describe a streaming text session.
@@ -10,7 +12,9 @@ For regular MPEG-4/VRML static text, please refer to the MPEG-4 tutorial or any 
 
 The 3GPP timed text specification is called [3GPP TS 26.245](http://www.3gpp.org/ftp/Specs/archive/26_series/26.245/26245-600.zip) (3GPP web site) and will give you in-depth knowledge of this format. If you don't want to read and understand all the technical details, there are some important things to know about timed text streams, so let's review them.
 
-A text stream can be devided in two major sections, very much like most modern audio/video codecs: the configuration data for the decoder and the data samples. As you can guess, this is quite different from most subtitling formats, where subtitles configuration is left up to the player (color, font size, positioning, etc..). Authoring 3GPP text streams therefore requires carefull design as to which font size shall be picked, color used and similar. The terminal may not changed these settings as these have been chosen by the author, in other words the text stream becomes an element of the final content just like video or audio tracks (think of it as DVD subtitles whose styles and position are part of the DVD and cannot be changed by the DVD player).
+A text stream can be devided in two major sections, very much like most modern audio/video codecs: the configuration data for the decoder and the data samples. As you can guess, this is quite different from most subtitling formats, where subtitles configuration is left up to the player (color, font size, positioning, etc..). 
+
+Authoring 3GPP text streams therefore requires carefull design as to which font size shall be picked, color used and similar. The terminal may not changed these settings as these have been chosen by the author, in other words the text stream becomes an element of the final content just like video or audio tracks (think of it as DVD subtitles whose styles and position are part of the DVD and cannot be changed by the DVD player).
 
 ## Decoder Configuration
 
@@ -18,16 +22,20 @@ The configuration data of a text stream provides information about postioning in
 
 ## Positioning
 
-Just like any video or image media, a text stream has size information, usually called `Text Track`size. This size defines the maximum width and height used by the text stream. All text will be drawn within this defined rectangle which will also act as a clipper (i.e., nothing will appear outside it). This rectangle can be positioned in the final display through horizontal and vertical offsets, allowing for instance to define a text track of 320\*50 pixels at the bottom of a 320\*240 video.
+Just like any video or image media, a text stream has size information, usually called `Text Track` size. This size defines the maximum width and height used by the text stream. All text will be drawn within this defined rectangle which will also act as a clipper (i.e., nothing will appear outside it). 
+
+This rectangle can be positioned in the final display through horizontal and vertical offsets, allowing for instance to define a text track of 320\*50 pixels at the bottom of a 320\*240 video.
 
 ## Default Styles
 
-Samples in a text stream usually use the default properties defined in the decoder configuration. Since some styles may be used quite often in a text stream (for example, italic), the decoder configuration data contains a list of default styles, and samples then refer to a specific style in this list. This is known as the `TextSampleEntry` in 3GPP. A single TextSampleEntry contains:
+Samples in a text stream usually use the default properties defined in the decoder configuration. Since some styles may be used quite often in a text stream (for example, italic), the decoder configuration data contains a list of default styles, and samples then refer to a specific style in this list. This is known as the `TextSampleEntry` in 3GPP. 
 
-*   A list of font names ("Times", "Arial", etc) with an associated ID - fonts are ALWAYS referenced by IDs in a 3GPP text stream. A compliant decoder shall be able to understand the default font names "Serif", "Sans-serif" and "Monospace".
-*   Text Styles: default font ID, font size, font styles (italic, bold, underlined), text color in RGBA colorspace.
-*   Text Position: in a 3GPP text stream, the text may be drawn in a given rectangle within the stream main display rectangle. This is known as the `TextBox` in 3GPP. Any text justification is always performed against this TextBox, not against the main display rectangle.
-*   Other styles: background color in RGBA colorspace, horizontal and vertical justification, text scrolling modes, etc..
+A single `TextSampleEntry` contains:
+
+*   A list of **font names** ("Times", "Arial", etc) with an associated ID - fonts are ALWAYS referenced by IDs in a 3GPP text stream. A compliant decoder shall be able to understand the default font names "Serif", "Sans-serif" and "Monospace".
+*   **Text Styles:** default font ID, font size, font styles (italic, bold, underlined), text color in RGBA colorspace.
+*   **Text Position:** in a 3GPP text stream, the text may be drawn in a given rectangle within the stream main display rectangle. This is known as the `TextBox` in 3GPP. Any text justification is always performed against this TextBox, not against the main display rectangle.
+*   **Other styles:** background color in RGBA colorspace, horizontal and vertical justification, text scrolling modes, etc..
 
 ## Text Samples
 
@@ -35,22 +43,26 @@ Text samples convey text data and, optionally, temporary styles to apply to this
 
 ### Sub-String Text Modifiers
 
-*   Styles: overrides text style (font name, size and style, text color) for a substring of the text. All text characters not covered by temporary modifiers use the default text style from the decoder configuration.
-*   Highlight: specifies a given substring shall be highlighted.
-*   Hyper Text: specifies a given substring shall be treated as an hyper-link, and gives associated URL.
-*   Blinking: specifies a given substring shall blink - blinking frequency is left up to the decoder.
-*   Karaoke: specifies how highlighting shall be dynamically applied to text characters for a karaoke style.
+*   **Styles:** overrides text style (font name, size and style, text color) for a substring of the text. All text characters not covered by temporary modifiers use the default text style from the decoder configuration.
+*   **Highlight:** specifies a given substring shall be highlighted.
+*   **Hyper Text:** specifies a given substring shall be treated as an hyper-link, and gives associated URL.
+*   **Blinking:** specifies a given substring shall blink - blinking frequency is left up to the decoder.
+*   **Karaoke:** specifies how highlighting shall be dynamically applied to text characters for a karaoke style.
 
 ### Complete String Text Modifiers
 
-*   Text Box: specifies a temporary box where this text sample is displayed.
-*   Highlight Color: specifies the highlight color when highlighting is used. When no highlighting color is given the decoder should use reverse video.
-*   Wrap: specifies text wrapping shall be done on the text string if needed.
-*   Scroll Delay: specifies the amount of time a text shall be presented statically to the user during a scroll.
+*   **Text Box:** specifies a temporary box where this text sample is displayed.
+*   **Highlight Color:** specifies the highlight color when highlighting is used. When no highlighting color is given the decoder should use reverse video.
+*   **Wrap:** specifies text wrapping shall be done on the text string if needed.
+*   **Scroll Delay:** specifies the amount of time a text shall be presented statically to the user during a scroll.
 
 # GPAC TTXT Format
 
-There is no official textual representation of a text stream. Moreover, the specification relies on IsoMedia knowledge for most structure descriptions. In order to help authoring text streams, an XML format has been developed in GPAC, called **TTXT** for timed-text - the extension used being`.ttxt`. This format is not related in any way to any scene description language to keep the timed text authoring a standalone step in the authoring process.
+There is no official textual representation of a text stream. Moreover, the specification relies on IsoMedia knowledge for most structure descriptions. 
+
+In order to help authoring text streams, an XML format has been developed in GPAC, called **TTXT** for timed-text - the extension used being`.ttxt`. 
+
+This format is not related in any way to any scene description language to keep the timed text authoring a standalone step in the authoring process.
 
 ## Obtaining a sample TTXT file
 
@@ -61,7 +73,13 @@ As said above, this format has been developed in GPAC, and you will likely not f
 
 ## Syntax of a TTXT file
 
-The TTXT format is an XML description of the timed text stream, and as such MUST begin with the usual XML header with encoding hints - only UTF-8 has currently been tested. The text stream is encapsulated in a single element at the root of the document, called `TextStream`. This element has a single defined attribute `version` identifying the format version - the current and only defined version is "1.0". The TextStream element must have one and only one `TextStreamHeader` child and has as many `TextSample` children as desired. Note: All coordinates are specified in pixels, framebuffer-coordinate like:
+The TTXT format is an XML description of the timed text stream, and as such MUST begin with the usual XML header with encoding hints - only UTF-8 has currently been tested. 
+
+The text stream is encapsulated in a single element at the root of the document, called `TextStream`. This element has a single defined attribute `version` identifying the format version - the current and only defined version is "`1.0`". 
+
+The TextStream element must have one and only one `TextStreamHeader` child and has as many `TextSample` children as desired. 
+
+_Note:_ All coordinates are specified in pixels, framebuffer-coordinate like:
 
 *   X-axis increases from left to right, with origin (0) on left edge.
 *   Y-axis increases from top to bottom, with origin (0) on top edge.
@@ -73,11 +91,9 @@ The TextStreamHeader describes all 3GPP text stream decoder configuration. It mu
 ### Syntax
 
 ```
-
 <TextStreamHeader width="..." height="..." translation_x="..." translation_y="..." layer="..." />
 ...
 </TextStreamHeader>
-
 ```
 
 ### Semantics
@@ -95,11 +111,9 @@ The TextSampleDescription element may be present as many times as desired in a T
 ### Syntax
 
 ```
-
 <TextSampleDescription horizontalJustification="..." verticalJustification="..." backColor="..." verticalText="..." fillTextRegion="..." continuousKaraoke="..." scroll="..." scrollMode="..." >
 ...
 </TextSampleDescription>
-
 ```
 
 ### Semantics
@@ -120,11 +134,9 @@ The FontTable element specifies all fonts used by samples refering to this strea
 ### Syntax
 
 ```
-
 <FontTable>
-<FontTableEntry fontID="..." fontName="..." />
+    <FontTableEntry fontID="..." fontName="..." />
 </FontTable>
-
 ```
 
 ### Semantics
@@ -143,9 +155,7 @@ The TextBox element specifies where the text should be drawn within the stream m
 ### Syntax
 
 ```
-
 <TextBox top="..." left="..." bottom="..." right="..." />
-
 ```
 
 ### Semantics
@@ -162,9 +172,7 @@ The Style element specifies the default text style for this sample description. 
 ### Syntax
 
 ```
-
 <Style fromChar="..." toChar="..." fontID="..." fontSize="..." color="..." styles="..." />
-
 ```
 
 ### Semantics
@@ -183,11 +191,9 @@ The TextSample element describes a given text sample and all its associated styl
 ### Syntax
 
 ```
-
 <TextSample sampleTime="..." sampleDescriptionIndex="..." text="..." scrollDelay="..." highlightColor="..." wrap="..." >
 ...
 </TextSample>
-
 ```
 
 ### Semantics
@@ -216,9 +222,7 @@ The Highlight modifier indicates a given substring shall be highlighted.
 ### Syntax
 
 ```
-
 <Highlight fromChar="..." toChar="..."/>
-
 ```
 
 ### Semantics
@@ -233,9 +237,7 @@ The Blinking modifier indicates a given substring shall blink. The blinking rate
 ### Syntax
 
 ```
-
 <Blinking fromChar="..." toChar="..."/>
-
 ```
 
 ### Semantics
@@ -250,9 +252,7 @@ The Hyperlink modifier indicates that a given substring shall be treated as a hy
 ### Syntax
 
 ```
-
 <Hyperlink fromChar="..." toChar="..." URL="..." URLToolTip="..."/>
-
 ```
 
 ### Semantics
@@ -269,11 +269,9 @@ The Karaoke element indicates dynamic highlighting, or karaoke, applies to this 
 ### Syntax
 
 ```
-
 <Karaoke startTime="...">
-<KaraokeRange fromChar="..." toChar="..." endTime="..."/>
+    <KaraokeRange fromChar="..." toChar="..." endTime="..."/>
 < /Karaoke >
-
 ```
 
 ### Semantics
@@ -285,9 +283,12 @@ The Karaoke element indicates dynamic highlighting, or karaoke, applies to this 
 
 # Encoding of text streams
 
-Using text streams in a 3GPP file or outisde the MPEG-4 Systems scene description is quite straightforward. All you need to do is add the text stream to your (existing) file with MP4Box. For example, adding a text track and an AVI file into a new 3GP file can be done in a single call: `MP4Box -3gp -add movie.avi -add text.ttxt dest.3gp`.
+Using text streams in a 3GPP file or outisde the MPEG-4 Systems scene description is quite straightforward. All you need to do is add the text stream to your (existing) file with MP4Box. 
 
-Note: By default, when importing ttxt with MP4Box, the duration of the last text sample is the same as the duration of the previous sample. To specify the duration of the last sample, add an extra text sample at the end with no text content.
+For example, adding a text track and an AVI file into a new 3GP file can be done in a single call:  
+ `MP4Box -3gp -add movie.avi -add text.ttxt dest.3gp`.
+
+_Note:_ By default, when importing ttxt with MP4Box, the duration of the last text sample is the same as the duration of the previous sample. To specify the duration of the last sample, add an extra text sample at the end with no text content.
 
 Note that you can use either SRT/SUB subtitles or TTXT files with the `-add` option. Other subtitles formats are currently not supported.
 
@@ -308,4 +309,4 @@ The following files are taken from a 3GPP test suite and are pure translations t
 
 Download GPAC TTXT sample streams [.zip](http://gpac.sourceforge.net/downloads/ttxt_sample_streams.zip) [.tgz](http://gpac.sourceforge.net/downloads/ttxt_sample_streams.tar.gz)
 
-`This is version 1.0 documentation of GPAC TimedText stream textual format. Comments, details and any correction are welcome`
+

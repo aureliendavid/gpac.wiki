@@ -28,13 +28,18 @@
 [[OMA DRM]]  
 
 
-**Formats**
-
-[[Introduction|DASH Introduction]]  
-
-
 **Subtitles**
 
+[[Introduction|Subtitling with GPAC]]  
+[[TTXT Format|TTXT Format Documentation]]  
+[[EBU-TTD|EBU-TTD support in GPAC]]  
+
+
+
+**Misc Formats**
+
 [[Introduction|DASH Introduction]]  
+
+
 
 
