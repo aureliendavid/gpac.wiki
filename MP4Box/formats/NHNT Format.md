@@ -1,3 +1,5 @@
+[**HOME**](Home) » [**MP4Box**](MP4Box) » NHNT
+
 The NHNT format has been developed during the MPEG-4 Systems implementation phase, as a way to easily mux unknown media formats to an MP4 file or an MPEG-4 multiplex. The goal was to have the media encoder produce a description of the media time fragmentation (access units and timestamps) that could be reused by a media-unaware MPEG-4 multiplexer.
 
 A NHNT source is composed of 2 or 3 parts:
@@ -13,7 +15,6 @@ A NHNT file is made of a header, and a set of access units descriptors. All inte
 ### Header Syntax
 
 ```
-
 char Signature[4];
 bit(8) version;
 bit(8) streamType;
@@ -23,7 +24,6 @@ bit(24) bufferSizeDB;
 bit(32) avgBitRate;
 bit(32) maxBitRate;
 bit(32) timeStampResolution;
-
 ```
 
 ### Semantics
@@ -42,7 +42,6 @@ After the header, the file is just a succession of access unit (sample) info unt
 ### Sample Header Syntax for 'NHnt' files
 
 ```
-
 bit(24) data_size;
 bit(1) random_access_point;
 bit(1) au_start_flag;
@@ -52,13 +51,11 @@ bit(2) frame_type;
 bit(32) file_offset;
 bit(32) compositionTimeStamp;
 bit(32) decodingTimeStamp;
-
 ```
 
 ### Sample Header Syntax for 'NHnl' files
 
 ```
-
 bit(24) data_size;
 bit(1) random_access_point;
 bit(1) au_start_flag;
@@ -68,7 +65,6 @@ bit(2) frame_type;
 bit(64) file_offset;
 bit(64) compositionTimeStamp;
 bit(64) decodingTimeStamp;
-
 ```
 
 ### Semantics
@@ -78,9 +74,9 @@ bit(64) decodingTimeStamp;
 *   `au_start_flag` : indicates if this is the start of an access unit or not.
 *   `au_end_flag` : indicates if this is the end of an access unit or not.
 *   `frame_type` : Used for bidirectional video coding sources only, 0 otherwise.
-    *   frame\_type=2: access unit is a B-frame
-    *   frame\_type=1: access unit is a P-frame
-    *   frame\_type=0: access unit is an I-frame
+    *   **frame\_type=2**: access unit is a B-frame
+    *   **frame\_type=1**: access unit is a P-frame
+    *   **frame\_type=0**: access unit is an I-frame
 *   `file_offset` : indicates the position in the source file of the first byte to fetch for this data chunk.
 *   `compositionTimeStamp` : indicates the composition (presentation) time stamp of this access unit.
 *   `decodingTimeStamp` : indicates the decoding time stamp of this access unit.

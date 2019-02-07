@@ -43,9 +43,14 @@
 [[BT and XMT tips|MP4Box tips and tricks with BT and XMT]]    
 
 
-**Misc Formats**
+**Misc Features**
 
-[[Introduction|DASH Introduction]]  
+[[NHNT Format]]
+[[NHML Format]]
+[[SVC|]]
+[[HEVC|]]
+[[HEIF|]]
+  
 
 
 

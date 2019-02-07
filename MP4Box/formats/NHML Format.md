@@ -1,4 +1,6 @@
-The old [NHNT format](https://gpac.wp.imt.fr/mp4box/media-import/nhnt-format/ "NHNT Format") is a very useful tool for multiplexing data, but is not user-friendly at all when dealing with complex cases such as multi-source media files or NHNT authoring (timing modification, data removal or insertion).
+[**HOME**](Home) » [**MP4Box**](MP4Box) » NHML
+
+The old [[NHNT Format]] is a very useful tool for multiplexing data, but is not user-friendly at all when dealing with complex cases such as multi-source media files or NHNT authoring (timing modification, data removal or insertion).
 
 The NHML format has been therefore developed at Telecom ParisTech in order to provide more control about the imported data source and give the user the tools to easily modify the multiplexing process.
 
@@ -15,16 +17,13 @@ The root element of an NHML file is the `NHNTStream.`
 ### Syntax
 
 ```
-
 <NHNTStream baseMediaFile="..." specificInfoFile="..." trackID="..." inRootOD="..." DTS_increment="..." timeScale="..." streamType="..." objectTypeIndication="..." mediaType="..." mediaSubType="..." width="..." height="..." parNum="..." parDen="..." sampleRate="..." numChannels="..." bitsPerSample="..." compressorName="..." codecVersion="..." codecRevision="..." codecVendor="..." temporalQuality="..." spatialQuality="..." horizontalResolution="..." verticalResolution="..." bitDepth="..." >
 
-<NHNTSample />
-
-...
-
-<NHNTSample />
+    <NHNTSample />    
+        ...    
+    <NHNTSample />
+    
 </NHNTStream>
-
 ```
 
 ### Semantics
@@ -52,9 +51,7 @@ Each access unit is then described with a `NHNTSample` element.
 ### Syntax
 
 ```
-
 <NHNTSample DTS="..." CTSOffset="..." isRAP="..." isSyncShadow="..." mediaOffset="..." dataLength="..." mediaFile="..." xmlFrom="..." xmlTo="..." />
-
 ```
 
 ### Semantics
@@ -76,7 +73,9 @@ As of 0.5.1, it is possible to describe bit sequences when importing NHML. Both 
 
 ### Syntax
 
+```
 <BS  bits="..." value="..." mediaOffset="..." mediaFile="..." dataLength="..." text="..." fcc="..."/>
+```
 
 ### Semantics
 
@@ -97,7 +96,26 @@ As of 0.5.1, it is possible to describe bit sequences when importing NHML. Both 
 
 This example was used to generate files conforming to ISO/IEC 14496-18 AMD1. It shows how the bitstream constructor is used to create a custom font sample description fntC in the stsd entry called fnt1. The duration on the last sample is used to extend the duration of the track.
 
-<?xml version="1.0" encoding="UTF-8" ?> <NHNTStream version="1.0" timeScale="1000" trackID="1" mediaType="fdsm" mediaSubType="fnt1"><DecoderSpecificInfo> <BS id="size" bits="32" value="24"/> <!-- box size is 4+4+3+strlen(TriodPostnaja)--> <BS id="type" fcc="fntC"/> <BS id="fontFormat" bits="7" value="1"/> <BS id="storeFont" bits="1" value="0"/> <BS id="fontName" bits="8" text="TriodPostnaja"/> <BS id="fontSubsetID" bits="7" value="1"/> <BS id="reserved" bits="1" value="1"/> </DecoderSpecificInfo><NHNTSample DTS="0" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_CyrillicCaps.ttf"/> <NHNTSample DTS="2000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_CyrillicSmall.ttf"/> <NHNTSample DTS="4000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_LatinCaps.ttf"/> <NHNTSample DTS="6000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_LatinSmall.ttf"/> <NHNTSample DTS="8000" duration="4000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_symbols+numerals.ttf"/> </NHNTStream>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<NHNTStream version="1.0" timeScale="1000" trackID="1" mediaType="fdsm" mediaSubType="fnt1">
+   <DecoderSpecificInfo>
+      <BS id="size" bits="32" value="24" />
+      <!-- box size is 4+4+3+strlen(TriodPostnaja)-->
+      <BS id="type" fcc="fntC" />
+      <BS id="fontFormat" bits="7" value="1" />
+      <BS id="storeFont" bits="1" value="0" />
+      <BS id="fontName" bits="8" text="TriodPostnaja" />
+      <BS id="fontSubsetID" bits="7" value="1" />
+      <BS id="reserved" bits="1" value="1" />
+   </DecoderSpecificInfo>
+   <NHNTSample DTS="0" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_CyrillicCaps.ttf" />
+   <NHNTSample DTS="2000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_CyrillicSmall.ttf" />
+   <NHNTSample DTS="4000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_LatinCaps.ttf" />
+   <NHNTSample DTS="6000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_LatinSmall.ttf" />
+   <NHNTSample DTS="8000" duration="4000" isRAP="yes" mediaFile="TriodPostnaja\_subsets/TriodPostnaja\_symbols+numerals.ttf" />
+</NHNTStream>
+```
 
 ### Using BS constructor outside of NHML
 
