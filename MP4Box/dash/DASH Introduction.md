@@ -1,9 +1,4 @@
-**`NOTE: This post is not the most up-to-date documentation of DASH support in GPAC. For the latest information on DASH, check out these pages:`**
-
-*   **`[DASH Support in MP4Box](https://gpac.wp.imt.fr/mp4box/dash/ "DASH Support in MP4Box")`**
-*   **`[DASH Support in GPAC Players](https://gpac.wp.imt.fr/player/features/dash/ "DASH Features in GPAC Players")`**
-
-We have been updating the support for DASH Streaming (ISO/IEC 23009-1) in GPAC as of revision 3849. The update covers both content generation tools and player, and both DASH and HLS support. For more details on what is DASH and HTTP streaming, please refer to [this post](https://gpac.wp.imt.fr/2011/02/02/mp4box-fragmentation-segmentation-splitting-and-interleaving/).
+[**HOME**](Home) » [**MP4Box**](MP4Box) » DASH Introduction
 
 ## DASH Basics: MPD and Segments
 
