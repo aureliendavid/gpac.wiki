@@ -44,7 +44,7 @@ MP4Box -dash 1000 -profile onDemand audio.mp4
 
 The MPD will look as follows:
 
-```
+```xml
 <AdaptationSet lang="en-US">
  <Representation id="1" mimeType="audio/mp4" codecs="mp4a.40.2" audioSamplingRate="44100" startWithSAP="1" bandwidth="18952">
   <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="1"/>

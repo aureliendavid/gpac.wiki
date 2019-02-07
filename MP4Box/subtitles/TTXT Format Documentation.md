@@ -90,9 +90,9 @@ The TextStreamHeader describes all 3GPP text stream decoder configuration. It mu
 
 ### Syntax
 
-```
+```xml
 <TextStreamHeader width="..." height="..." translation_x="..." translation_y="..." layer="..." />
-...
+    ...
 </TextStreamHeader>
 ```
 
@@ -110,9 +110,9 @@ The TextSampleDescription element may be present as many times as desired in a T
 
 ### Syntax
 
-```
+```xml
 <TextSampleDescription horizontalJustification="..." verticalJustification="..." backColor="..." verticalText="..." fillTextRegion="..." continuousKaraoke="..." scroll="..." scrollMode="..." >
-...
+    ...
 </TextSampleDescription>
 ```
 

@@ -486,4 +486,4 @@ For more help, type `MP4Box -h`
 
 **`-hash`** : generates SHA-1 Hash of the input file.
 
-**`-bin`** : converts input XML file using [NHML bitstream syntax](https://gpac.wp.imt.fr/mp4box/media-import/nhml-format/#NHMLBS "NHML Format") to binary.
+**`-bin`** : converts input XML file using [[NHML bitstream syntax|NHML Format]] to binary.

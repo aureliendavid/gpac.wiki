@@ -10,7 +10,7 @@ An `OMATrack` element may have children describing the optional textual headers
 
 ## XML Syntax
 
-```
+```xml
 <OMADRM>
     <OMATrack trackID="..." key="..." selectiveType="..." rightsIssuerURL="..." contentID="..." transactionID="..." >
         <OMATextHeader>textual header</OMATextHeader>
@@ -37,7 +37,7 @@ An `OMATrack` element may have children describing the optional textual headers
 
 The following example shows how to encrypt a file with one track, using selective encryption of RAP samples, embedded keys and no IPMP signaling.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" >
 <ISMACryp>
 	<ISMACrypTrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" salt="0xf8f9fafbfcfdfeff" selectiveType="RAP" KMS_URI="self"/>
@@ -46,7 +46,7 @@ The following example shows how to encrypt a file with one track, using selectiv
 
 The following example shows how to encrypt a file with one track, using random encryption over 30 samples, using the source file as KMS URI and IPMP-X signaling.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" >
 <ISMACryp>
 	<ISMACrypTrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" salt="0xf8f9fafbfcfdfeff" selectiveType="Rand30" KMS_URI="file" ipmpType="IPMPX" ipmpDescriptorID="20" />
@@ -55,7 +55,7 @@ The following example shows how to encrypt a file with one track, using random e
 
 The following example shows how to encrypt a file with one track, without slective encryption, a KMS URI and no IPMP signaling.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" >
 <ISMACryp>
 	<ISMACrypTrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" salt="0xf8f9fafbfcfdfeff" selectiveType="None" KMS_URI="https://gpac.sourceforge.net/kms/file.xml" />
@@ -64,11 +64,11 @@ The following example shows how to encrypt a file with one track, without slecti
 
 The following example shows how to encrypt a file with one track, without slective encryption, using OMA DRM.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" >
 <OMADRM>
-	<OMATrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" selectiveType="None" rightsIssuerURL="https://gpac.sourceforge.net/kms" contentID="WatchMe1984" transactionID="14fd12zd3q" >
-<OMATextHeader>Preview=instant;http://other.content.com/sonaive</OMATextHeader>
-</OMATrack>
+    <OMATrack trackID="1" key="0x2b7e151628aed2a6abf7158809cf4f3c" selectiveType="None" rightsIssuerURL="https://gpac.sourceforge.net/kms" contentID="WatchMe1984" transactionID="14fd12zd3q" >
+        <OMATextHeader>Preview=instant;http://other.content.com/sonaive</OMATextHeader>
+    </OMATrack>
 </OMADRM>
 ```

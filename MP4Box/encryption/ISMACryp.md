@@ -15,9 +15,9 @@ Just like any XML file, the file must begin with the usual xml header. The file 
 
 ## XML Syntax
 
-```
+```xml
 <ISMACryp>
-<ISMACrypTrack trackID="..." key="..." salt="..." scheme_URI="..." kms_URI="..." selectiveType="..." ipmpType="..." ipmpDescriptorID="..." />
+    <ISMACrypTrack trackID="..." key="..." salt="..." scheme_URI="..." kms_URI="..." selectiveType="..." ipmpType="..." ipmpDescriptorID="..." />
 </ISMACryp>
 ```
 

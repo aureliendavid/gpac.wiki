@@ -16,7 +16,7 @@ The root element of an NHML file is the `NHNTStream.`
 
 ### Syntax
 
-```
+```xml
 <NHNTStream baseMediaFile="..." specificInfoFile="..." trackID="..." inRootOD="..." DTS_increment="..." timeScale="..." streamType="..." objectTypeIndication="..." mediaType="..." mediaSubType="..." width="..." height="..." parNum="..." parDen="..." sampleRate="..." numChannels="..." bitsPerSample="..." compressorName="..." codecVersion="..." codecRevision="..." codecVendor="..." temporalQuality="..." spatialQuality="..." horizontalResolution="..." verticalResolution="..." bitDepth="..." >
 
     <NHNTSample />    
@@ -50,7 +50,7 @@ Each access unit is then described with a `NHNTSample` element.
 
 ### Syntax
 
-```
+```xml
 <NHNTSample DTS="..." CTSOffset="..." isRAP="..." isSyncShadow="..." mediaOffset="..." dataLength="..." mediaFile="..." xmlFrom="..." xmlTo="..." />
 ```
 
@@ -73,7 +73,7 @@ As of 0.5.1, it is possible to describe bit sequences when importing NHML. Both 
 
 ### Syntax
 
-```
+```xml
 <BS  bits="..." value="..." mediaOffset="..." mediaFile="..." dataLength="..." text="..." fcc="..."/>
 ```
 

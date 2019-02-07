@@ -45,11 +45,15 @@
 
 **Misc Features**
 
-[[NHNT Format]]
-[[NHML Format]]
-[[SVC|]]
-[[HEVC|]]
-[[HEIF|]]
+[[NHNT Format]]  
+[[NHML Format]]  
+[[SVC|SVC Support in MP4Box]]  
+[[HEVC|MPEG-HEVC Support in GPAC]]  
+[[HEIF|]]  
+
+
+ 
+ 
   
 
 

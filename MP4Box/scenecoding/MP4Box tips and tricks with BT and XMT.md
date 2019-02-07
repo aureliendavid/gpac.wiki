@@ -42,7 +42,7 @@ MP4Box can use simple macros in BT in order to help authoring. **A BT (or WRL) 
 
 The macro must be defined on a single line as follows:
 
-```
+```c
 #define MACRO_NAME REP LAC E MENT STR ING
 ```
 
@@ -50,7 +50,7 @@ The BT parser will simply replace any occurence of the macro by its value.
 
 Here is an example of a BT macro:
 
-```
+```c
 #define MYAPP Appearance { material Material2D { emissiveColor 1 0 0 filled TRUE} }
 #define MYCOORDS 200 20
 

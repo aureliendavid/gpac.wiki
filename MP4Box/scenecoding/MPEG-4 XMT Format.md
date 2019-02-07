@@ -10,7 +10,7 @@ There is no standard element in XMT-A allowing to describe multiplexing paramete
 
 The complete syntax is:
 
-```
+```xml
 <StreamSource url="filename" >
     <MP4MuxHints GroupID="..." startTime="..." duration="..." useDataReference="..." noFrameDrop="..." SBR_Type="..." frameRate="..." compactSize="..." textNode="..." fontNode="..." />
 </StreamSource>

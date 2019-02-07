@@ -38,7 +38,7 @@ $ MP4Box -std -diso source1.mp4 2>&1 | grep SyncSampleEntry > 1.txt
 
 You'll get:
 
-```
+```xml
 <SyncSampleEntry sampleNumber="1"/>
 <SyncSampleEntry sampleNumber="121"/>
 <SyncSampleEntry sampleNumber="241"/>

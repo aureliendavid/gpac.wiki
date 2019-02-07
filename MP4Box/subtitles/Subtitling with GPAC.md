@@ -26,7 +26,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 <td>text:tx3g</td>
 
-<td>Tracks containing samples whose payload is binary data according to the [3GPP Timed Text](http://www.etsi.org/deliver/etsi_ts/126200_126299/126245/11.00.00_60/ts_126245v110000p.pdf) format defined by 3GPP/MPEG.</td>
+<td>Tracks containing samples whose payload is binary data according to the <a href="http://www.etsi.org/deliver/etsi_ts/126200_126299/126245/11.00.00_60/ts_126245v110000p.pdf">3GPP Timed Text</a> format defined by 3GPP/MPEG.</td>
 
 </tr>
 
@@ -34,7 +34,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 <td>sbtl:tx3g</td>
 
-<td>Apple specific identifiers for so-called ["Subtitle media"](https://developer.apple.com/library/mac/documentation/quicktime/qtff/QTFFChap3/qtff3.html). The payload is the same as text:tx3g.</td>
+<td>Apple specific identifiers for so-called <a href="https://developer.apple.com/library/mac/documentation/quicktime/qtff/QTFFChap3/qtff3.html">"Subtitle media"</a>. The payload is the same as text:tx3g.</td>
 
 </tr>
 
@@ -42,7 +42,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 <td>text:text</td>
 
-<td>Apple specific identifiers for so-called ["Text media"](https://developer.apple.com/library/mac/documentation/quicktime/qtff/QTFFChap3/qtff3.html). The payload is similar to text:tx3g and sbtl:tx3g with some differences, and this is not officially registered on MP4RA.</td>
+<td>Apple specific identifiers for so-called <a href="https://developer.apple.com/library/mac/documentation/quicktime/qtff/QTFFChap3/qtff3.html">"Text media"</a>. The payload is similar to text:tx3g and sbtl:tx3g with some differences, and this is not officially registered on MP4RA.</td>
 
 </tr>
 
@@ -50,7 +50,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 <td>clcp:c608 and clcp:c708</td>
 
-<td>Apple specific identifiers for so-called ["Closed Captioning media"](https://developer.apple.com/library/mac/documentation/quicktime/qtff/QTFFChap3/qtff3.html). Not supported by GPAC (import/export and playback, DASHing may work).This is not officially registered on MP4RA.</td>
+<td>Apple specific identifiers for so-called <a href="https://developer.apple.com/library/mac/documentation/quicktime/qtff/QTFFChap3/qtff3.html">"Closed Captioning media"</a>. Not supported by GPAC (import/export and playback, DASHing may work).This is not officially registered on MP4RA.</td>
 
 </tr>
 
@@ -58,7 +58,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 <td>text:wvtt</td>
 
-<td>Tracks containing samples whose payload is [binary data defined by MPEG](http://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=63107) that encapsulates [W3C WebVTT](http://dev.w3.org/html5/webvtt/) subtitles.</td>
+<td>Tracks containing samples whose payload is <a href="http://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=63107">binary data defined by MPEG</a> that encapsulates <a href="http://dev.w3.org/html5/webvtt/">W3C WebVTT</a> subtitles.</td>
 
 </tr>
 
@@ -66,7 +66,7 @@ This sample entry code is also a 4 ASCII character code. So identifying a track 
 
 <td>subt:stpp</td>
 
-<td>Tracks containing samples whose payload are XML documents. This format is defined by MPEG. All samples carry one entire XML document and use the same XML language. Further information stored in the Sample Entry box (such as namespace) and possibly in the XML samples is required to precisely identify the XML languages of those subtitles. This is currently used to carry [TTML](http://www.w3.org/TR/ttaf1-dfxp/), [SMPTE-TT](https://www.smpte.org/sites/default/files/st2052-1-2010.pdf) or [EBU-TT](https://tech.ebu.ch/docs/tech/tech3381.pdf) (more on [GPAC support for EBU-TTD](https://gpac.wp.imt.fr/2014/08/23/ebu-ttd-support-in-gpac/)) but may be used by any other XML format. A particular version of this format is adopted by DECE.</td>
+<td>Tracks containing samples whose payload are XML documents. This format is defined by MPEG. All samples carry one entire XML document and use the same XML language. Further information stored in the Sample Entry box (such as namespace) and possibly in the XML samples is required to precisely identify the XML languages of those subtitles. This is currently used to carry <a href="http://www.w3.org/TR/ttaf1-dfxp/">TTML</a>, <a href="https://www.smpte.org/sites/default/files/st2052-1-2010.pdf">SMPTE-TT</a> or <a href="https://tech.ebu.ch/docs/tech/tech3381.pdf">EBU-TT</a> (more on <a href="https://gpac.wp.imt.fr/2014/08/23/ebu-ttd-support-in-gpac/">GPAC support for EBU-TTD</a>) but may be used by any other XML format. A particular version of this format is adopted by DECE.</td>
 
 </tr>
 
@@ -146,8 +146,8 @@ The associated command lines using MP4Box are as follows:
     MP4Box -raw 1 output.mp4
     ```
     
-10.  Importing a TTML file as a STPP Track:
-    
+10. Importing a TTML file as a STPP Track:
+
     ```
     MP4Box -add file.ttml output.mp4
     ```
@@ -164,7 +164,7 @@ The associated command lines using MP4Box are as follows:
     ```
     MP4Box -add file.srt:fmt=VTT output.mp4
     ```
-    
+
 
 Note that it is also possible using a combination of those steps to convert TTXT or SRT to WebVTT.
 

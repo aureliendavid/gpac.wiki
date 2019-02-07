@@ -14,7 +14,7 @@ A NHNT file is made of a header, and a set of access units descriptors. All inte
 
 ### Header Syntax
 
-```
+```c
 char Signature[4];
 bit(8) version;
 bit(8) streamType;
@@ -41,7 +41,7 @@ After the header, the file is just a succession of access unit (sample) info unt
 
 ### Sample Header Syntax for 'NHnt' files
 
-```
+```c
 bit(24) data_size;
 bit(1) random_access_point;
 bit(1) au_start_flag;
@@ -55,7 +55,7 @@ bit(32) decodingTimeStamp;
 
 ### Sample Header Syntax for 'NHnl' files
 
-```
+```c
 bit(24) data_size;
 bit(1) random_access_point;
 bit(1) au_start_flag;

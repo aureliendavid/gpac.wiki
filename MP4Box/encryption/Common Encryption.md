@@ -8,7 +8,7 @@ The file is an XML with the following syntax:
 
 ## XML Syntax
 
-```
+```xml
 <GPACDRM type="...">
  <DRMInfo >
     ...
@@ -33,16 +33,16 @@ The file is an XML with the following syntax:
     
     ### Simple GPAC DRM system info
     
-    ```
+    ```xml
     <!-- example for GPAC 'clear' DRM System - keys are listed after the content and UL follows -->
     <DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
-    <BS ID128="6770616363656E6364726D746F6F6C31"/>
-    <BS value="2" bits="32"/>
-    <BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
-    <BS ID128="0x676cb88f302d10227992649885984045"/>
-    <BS bits="8" string="CID=Toto"/>
-    <BS ID128="0xccc0f2b3b279926496a7f5d25da692f6"/>
-    <BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
+        <BS ID128="6770616363656E6364726D746F6F6C31"/>
+        <BS value="2" bits="32"/>
+        <BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
+        <BS ID128="0x676cb88f302d10227992649885984045"/>
+        <BS bits="8" string="CID=Toto"/>
+        <BS ID128="0xccc0f2b3b279926496a7f5d25da692f6"/>
+        <BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
     </DRMInfo>
     ```
     
@@ -92,23 +92,23 @@ The following example shows an example file `drm_file_gpac_clear.xml` for encry
 
 ## drm\_file\_gpac\_clear.xml
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <GPACDRM type="CENC AES-CTR">
 <!-- example for GPAC 'clear' DRM System - keys are listed after the content and UL follows -->
-<DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
-<BS ID128="6770616363656E6364726D746F6F6C31"/>
-<BS value="2" bits="32"/>
-<BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
-<BS ID128="0x676cb88f302d10227992649885984045"/>
-<BS bits="8" string="CID=Toto"/>
-<BS ID128="0xccc0f2b3b279926496a7f5d25da692f6"/>
-<BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
-</DRMInfo>
-<CrypTrack trackID="1" IsEncrypted="1" IV_size="16" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" saiSavedBox="senc">
-<key KID="0x279926496a7f5d25da69f2b3b2799a7f" value="0xccc0f2b3b279926496a7f5d25da692f6"/>
-<key KID="0x676cb88f302d10227992649885984045" value="0xccc0f2b3b279926496a7f5d25da692d6"/>
-</CrypTrack>
+    <DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
+        <BS ID128="6770616363656E6364726D746F6F6C31"/>
+        <BS value="2" bits="32"/>
+        <BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
+        <BS ID128="0x676cb88f302d10227992649885984045"/>
+        <BS bits="8" string="CID=Toto"/>
+        <BS ID128="0xccc0f2b3b279926496a7f5d25da692f6"/>
+        <BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
+    </DRMInfo>
+    <CrypTrack trackID="1" IsEncrypted="1" IV_size="16" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" saiSavedBox="senc">
+        <key KID="0x279926496a7f5d25da69f2b3b2799a7f" value="0xccc0f2b3b279926496a7f5d25da692f6"/>
+        <key KID="0x676cb88f302d10227992649885984045" value="0xccc0f2b3b279926496a7f5d25da692d6"/>
+    </CrypTrack>
 </GPACDRM>
 ```
 
@@ -126,28 +126,28 @@ Another example `drm_file_2_drms.xml` shows how to use 2 DRM Systems:
 
 ## drm\_file\_2\_drms.xml
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <GPACDRM type="CENC AES-CTR">
 <!-- PlayReady - data contains the cyphered key & co -->
-<DRMInfo type="pssh" version="0">
-<BS ID128="9A04F07998404286AB92E65BE0885F95"/> <!-- SystemID -->
-<BS data="application/data;base64:ACE125"/> <!-- binary blob, could also use dataFile="cenc_blob.bin" -->
-</DRMInfo>
-<!-- GPAC 'clear' DRM System - keys are listed after the content and UL follows -->
-<DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
-<BS ID128="6770616363656E6364726D746F6F6C31"/>
-<BS value="2" bits="32"/>
-<BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
-<BS ID128="0x676cb88f302d10227992649885984045"/>
-<BS bits="8" string="CID=Toto"/>
-<BS ID128="0xccc0f2b3b279926496a7f5d25da692f6"/>
-<BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
-</DRMInfo>
-<CrypTrack trackID="1" IsEncrypted="1" IV_size="16" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" saiSavedBox="senc">
-<key KID="0x279926496a7f5d25da69f2b3b2799a7f" value="0xccc0f2b3b279926496a7f5d25da692f6"/>
-<key KID="0x676cb88f302d10227992649885984045" value="0xccc0f2b3b279926496a7f5d25da692d6"/>
-</CrypTrack>
+    <DRMInfo type="pssh" version="0">
+        <BS ID128="9A04F07998404286AB92E65BE0885F95"/> <!-- SystemID -->
+        <BS data="application/data;base64:ACE125"/> <!-- binary blob, could also use dataFile="cenc_blob.bin" -->
+    </DRMInfo>
+    <!-- GPAC 'clear' DRM System - keys are listed after the content and UL follows -->
+    <DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
+        <BS ID128="6770616363656E6364726D746F6F6C31"/>
+        <BS value="2" bits="32"/>
+        <BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
+        <BS ID128="0x676cb88f302d10227992649885984045"/>
+        <BS bits="8" string="CID=Toto"/>
+        <BS ID128="0xccc0f2b3b279926496a7f5d25da692f6"/>
+        <BS ID128="0xccc0f2b3b279926496a7f5d25da692d6"/>
+    </DRMInfo>
+    <CrypTrack trackID="1" IsEncrypted="1" IV_size="16" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" saiSavedBox="senc">
+        <key KID="0x279926496a7f5d25da69f2b3b2799a7f" value="0xccc0f2b3b279926496a7f5d25da692f6"/>
+        <key KID="0x676cb88f302d10227992649885984045" value="0xccc0f2b3b279926496a7f5d25da692d6"/>
+    </CrypTrack>
 </GPACDRM>
 ```
 
@@ -155,28 +155,28 @@ In the above XML, there are 2 PSSH blocks. For a non-GPAC DRM block, the opaque
 
 ## drm\_file\_rap.xml
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <GPACDRM type="CENC AES-CTR">
-<DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
-<BS ID128="6770616363656E6364726D746F6F6C31"/>
-<BS value="4" bits="32"/>
-<BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
-<BS ID128="0x597669572e55547e656b56586e2f6f68"/>
-<BS ID128="0x205b2b293a342f3d3268293e6f6f4e29"/>
-<BS ID128="0x32783e367c2e4d4d6b46467b3e6b5478"/>
-<BS bits="8" string="CID=Toto"/>>
-<BS ID128="0x5544694d47473326622665665a396b36"/>
-<BS ID128="0x7959493a764556786527517849756635"/>
-<BS ID128="0x3a4f3674376d6c48675a273464447b40"/>
-<BS ID128="0x3e213f6d45584f51713d534f4b417855"/>
-</DRMInfo>
-<CrypTrack trackID="1" IsEncrypted="1" IV_size="16" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" selectiveType="RAP" saiSavedBox="senc" keyRoll="roll=5">
-<key KID="0x279926496a7f5d25da69f2b3b2799a7f" value="0x5544694d47473326622665665a396b36"/>
-<key KID="0x597669572e55547e656b56586e2f6f68" value="0x7959493a764556786527517849756635"/>
-<key KID="0x205b2b293a342f3d3268293e6f6f4e29" value="0x3a4f3674376d6c48675a273464447b40"/>
-<key KID="0x32783e367c2e4d4d6b46467b3e6b5478" value="0x3e213f6d45584f51713d534f4b417855"/>
-</CrypTrack>
+    <DRMInfo type="pssh" version="1" cypherOffset="9" cypherKey="0x6770616363656E6364726D746F6F6C31" cypherIV="0x00000000000000000000000000000001">
+        <BS ID128="6770616363656E6364726D746F6F6C31"/>
+        <BS value="4" bits="32"/>
+        <BS ID128="0x279926496a7f5d25da69f2b3b2799a7f"/>
+        <BS ID128="0x597669572e55547e656b56586e2f6f68"/>
+        <BS ID128="0x205b2b293a342f3d3268293e6f6f4e29"/>
+        <BS ID128="0x32783e367c2e4d4d6b46467b3e6b5478"/>
+        <BS bits="8" string="CID=Toto"/>>
+        <BS ID128="0x5544694d47473326622665665a396b36"/>
+        <BS ID128="0x7959493a764556786527517849756635"/>
+        <BS ID128="0x3a4f3674376d6c48675a273464447b40"/>
+        <BS ID128="0x3e213f6d45584f51713d534f4b417855"/>
+    </DRMInfo>
+    <CrypTrack trackID="1" IsEncrypted="1" IV_size="16" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" selectiveType="RAP" saiSavedBox="senc" keyRoll="roll=5">
+        <key KID="0x279926496a7f5d25da69f2b3b2799a7f" value="0x5544694d47473326622665665a396b36"/>
+        <key KID="0x597669572e55547e656b56586e2f6f68" value="0x7959493a764556786527517849756635"/>
+        <key KID="0x205b2b293a342f3d3268293e6f6f4e29" value="0x3a4f3674376d6c48675a273464447b40"/>
+        <key KID="0x32783e367c2e4d4d6b46467b3e6b5478" value="0x3e213f6d45584f51713d534f4b417855"/>
+    </CrypTrack>
 </GPACDRM>
 ```
 
@@ -186,12 +186,12 @@ Adobe's Protection Scheme is now supported in GPAC (dump/encrypt/decrypt) using 
 
 ## drm\_file.xml
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <GPACDRM type="ADOBE">
-<CrypTrack trackID="1" IsEncrypted="1" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" selectiveType="RAP" metadata="url=toto" metadata_len="8">
-<key value="0x5544694d47473326622665665a396b36"/>
-</CrypTrack>
+    <CrypTrack trackID="1" IsEncrypted="1" first_IV="0x0a610676cb88f302d10ac8bc66e039ed" selectiveType="RAP" metadata="url=toto" metadata_len="8">
+        <key value="0x5544694d47473326622665665a396b36"/>
+    </CrypTrack>
 </GPACDRM>
 ```
 

@@ -17,7 +17,7 @@ RAP AT time IN esID { .... }
 
 ### XMT format
 
-```
+```xml
 <par begin="time" atES_ID="esID" isRAP="yes" > ... </par>
 ```
 
@@ -30,7 +30,7 @@ RAP AT time IN esID { .... }
 REPLACE nodeName.fieldName BY newValue
 ```
 ### XMT format
-```
+```xml
 <Replace atNode="nodeName" atField="fieldName" value="newValue" />
 ```
 ## Replacing a SFNode field
@@ -40,7 +40,7 @@ REPLACE nodeName.fieldName BY newValue
 REPLACE nodeName.fieldName BY NodeDeclaration {... }
 ```
 ### XMT format
-```
+```xml
 <Replace atNode="nodeName" atField="fieldName" >
 <NodeXXX />
 </Replace>
@@ -54,7 +54,7 @@ Note that the new node can be DEF'ed, or that a null node may be specified (`NUL
 REPLACE nodeName.fieldName[idx] BY newValue
 ```
 ### XMT format
-```
+```xml
 <Replace atNode="nodeName" atField="fieldName" position="idx" value="newValue" />
 ```
 For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'. Replacement of a node in an MFNode field is the combinaison of both syntax
@@ -69,7 +69,7 @@ REPLACE nodeName.fieldName BY [value1 ... valueN]
 REPLACE nodeName.fieldName BY [Node { ... } ... Node { ... }]
 ```
 ### XMT format
-```
+```xml
 <Replace atNode="nodeName" atField="fieldName" value="value1 ... valueN" />
 ```
 ```
@@ -90,7 +90,7 @@ DELETE nodeName
 DELETE nodeName.fieldName
 ```
 ### XMT format
-```
+```xml
 <Delete atNode="nodeName" />
 ```
 ```
@@ -103,7 +103,7 @@ DELETE nodeName.fieldName
 DELETE nodeName.fieldName[idx]
 ```
 ### XMT format
-```
+```xml
 <Delete atNode="nodeName" atField="fieldName" position="idx" />
 ```
 For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'.
@@ -118,7 +118,7 @@ INSERT AT nodeName.fieldName[idx] newValue
 APPEND TO nodeName.fieldName newValue
 ```
 ### XMT format
-```
+```xml
 <Insert atNode="nodeName" atField="fieldName" position="idx" value="newValue" />
 ```
 For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'.
@@ -133,7 +133,7 @@ INSERT AT nodeName.fieldName[idx] Node { }
 APPEND TO nodeName.fieldName Node { }
 ```
 ### XMT format
-```
+```xml
 <Insert atNode="nodeName" atField="fieldName" position="idx" >
 <NodeXXX>...</NodeXXX>
 </Insert>
@@ -147,7 +147,7 @@ For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'.
 REPLACE ROUTE routeName BY nodeName1.fieldName1 TO nodeName2.fieldName2
 ```
 ### XMT format
-```
+```xml
 <Replace atRoute="routeName">
 <ROUTE fromNode="nodeName1" fromfield="fieldName1" toNode="nodeName2" toField="fieldName2" />
 </Replace>
@@ -159,7 +159,7 @@ REPLACE ROUTE routeName BY nodeName1.fieldName1 TO nodeName2.fieldName2
 INSERT ROUTE nodeName1.fieldName1 TO nodeName2.fieldName2
 ```
 ### XMT format
-```
+```xml
 <Insert>
 <ROUTE fromNode="nodeName1" fromfield="fieldName1" toNode="nodeName2" toField="fieldName2" />
 </Insert>
