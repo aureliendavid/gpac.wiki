@@ -1,4 +1,4 @@
-Today I want to share with you a few tips regarding MP4Box. MP4Box can manipulate MP4 files, but it has also capabilities regarding broadcast streams.
+MP4Box can manipulate MP4 files, but it has also capabilities regarding broadcast streams.
 
 ### Dump a broadcast TS in a file
 
@@ -36,4 +36,3 @@ MP4Box -grab-ts udp://239.0.0.1:8000 -ifce 192.168.1.1 dump.ts
 
 3) Make sure all columns are checked for your MP4Box programs.
 
-Enjoy :)
