@@ -1,10 +1,14 @@
+[**HOME**](Home) » [**MP4Box**](MP4Box) » [**DASH**](DASH-Introduction) » Key-frame alignment
+
+
 When packaging encoded content for DASH, a lot of issues come from misalignment of key-frames across the different encoded qualities. This page describes how to check key-frame alignment. 
 
 **A packager like MP4Box doesn't re-encode your content** 
 
 MP4Box does two things for you:
 
-1.  Import: It understands your media to import it to the MP4 container. For example: `MP4Box -add video.h264 -add audio.aac av.mp4`   
+1.  Import: It understands your media to import it to the MP4 container.   
+ For example: `MP4Box -add video.h264 -add audio.aac av.mp4`   
  When MP4Box doesn't understand the format, you may want to specify manually this step with [[NHML|NHML Format]].
  
 2.  Manipulates: MP4Box manipulates the MP4 container (e.g. edit, fragment, cut, dash, encrypt, etc.).  
@@ -12,7 +16,7 @@ MP4Box does two things for you:
 
 **But in any case MP4Box does not re-encode the content.** For that, please use an encoder (such as FFmpeg - see references at the end of the article). It is your responsibility, as the content editor, to feed MP4Box with some appropriate content at the encoder level. If your content is not prepared correctly, MP4Box works on a best-effort basis and may (or may not) do its job. MP4Box may or may not print warnings. But some players (like [dash.js](https://github.com/Dash-Industry-Forum/dash.js) for MPEG-DASH) may [silently fail with the packaged content](https://github.com/gpac/gpac/issues/215). 
 
-####Command-line to get quick summary of key-frames intervals
+###Command-line to get quick summary of key-frames intervals
 
 ```
 $ MP4Box -info TRACK_ID source1.mp4 2>&1 | grep GOP
@@ -26,7 +30,7 @@ Average GOP length: 25 samples
 
 Having different numbers for the average GOP length on different files mean that your GOP size differ and key-frames won't be aligned across various qualities: you will have to re-encode. However there may be cases where the average GOP length is the same, but slight variations may occur resulting in misalignment when DASHing. 
 
-####Command-line to get complete key-frames list and indexes to check alignment
+###Command-line to get complete key-frames list and indexes to check alignment
 
 ```
 $ MP4Box -std -diso source1.mp4 2>&1 | grep SyncSampleEntry > 1.txt

@@ -1,4 +1,10 @@
-Telecom ParisTech has been generating a set of DASH sequences, and is making them available for DASH conformance testing. This sequencesare distributed under the terms of the [Creative Common by-nc-nd Licence](http://creativecommons.org/licenses/by-nc-nd/3.0).[![CCbyncnd](https://gpac.wp.imt.fr/files/2012/02/CCbyncnd-300x104.jpg)](https://gpac.wp.imt.fr/files/2012/02/CCbyncnd.jpg) 
+[**HOME**](Home) » [**MP4Box**](MP4Box) » [**DASH**](DASH-Introduction) » DASH Sequences
+
+Telecom ParisTech has been generating a set of DASH sequences, and is making them available for DASH conformance testing. 
+
+These sequences are distributed under the terms of the [Creative Common by-nc-nd Licence](http://creativecommons.org/licenses/by-nc-nd/3.0).
+
+[![CCbyncnd](https://gpac.wp.imt.fr/files/2012/02/CCbyncnd-300x104.jpg)](https://gpac.wp.imt.fr/files/2012/02/CCbyncnd.jpg) 
 
 # Sequences Links
 
@@ -53,206 +59,313 @@ The video track is a combination of:
 *   2 bitrates for each of the above combinations
 *   SPS/PPS ids are unique for a given GOP profile, so as to avoid the switching issue caused by the use of same ids and are described in the table below
     
-    AVC Profile
-    
-    Resolution
-    
-    Bitrate (kbps)
-    
-    SPS ID
-    
-    Baseline
-    
-    320x180
-    
-    48
-    
-    0
-    
-    Baseline
-    
-    320x180
-    
-    128
-    
-    1
-    
-    Baseline
-    
-    640x360
-    
-    96
-    
-    2
-    
-    Baseline
-    
-    640x360
-    
-    192
-    
-    3
-    
-    Baseline
-    
-    1280x720
-    
-    192
-    
-    4
-    
-    Baseline
-    
-    1280x720
-    
-    512
-    
-    5
-    
-    Baseline
-    
-    1920x1080
-    
-    384
-    
-    6
-    
-    Baseline
-    
-    1920x1080
-    
-    512
-    
-    7
-    
-    OpenGOP
-    
-    320x180
-    
-    40
-    
-    4
-    
-    OpenGOP
-    
-    320x180
-    
-    112
-    
-    5
-    
-    OpenGOP
-    
-    640x360
-    
-    80
-    
-    6
-    
-    OpenGOP
-    
-    640x360
-    
-    160
-    
-    7
-    
-    OpenGOP
-    
-    1280x720
-    
-    160
-    
-    8
-    
-    OpenGOP
-    
-    1280x720
-    
-    448
-    
-    9
-    
-    OpenGOP
-    
-    1920x1080
-    
-    320
-    
-    10
-    
-    OpenGOP
-    
-    1920x1080
-    
-    640
-    
-    11
-    
-    GDR
-    
-    320x180
-    
-    64
-    
-    8
-    
-    GDR
-    
-    320x180
-    
-    160
-    
-    9
-    
-    GDR
-    
-    640x360
-    
-    128
-    
-    10
-    
-    GDR
-    
-    640x360
-    
-    224
-    
-    11
-    
-    GDR
-    
-    1280x720
-    
-    224
-    
-    12
-    
-    GDR
-    
-    1280x720
-    
-    576
-    
-    13
-    
-    GDR
-    
-    1920x1080
-    
-    448
-    
-    14
-    
-    GDR
-    
-    1920x1080
-    
-    896
-    
-    15
-    
+<table width="300" cellspacing="0" cellpadding="0" border="0">
+
+<tbody>
+
+<tr>
+
+<td width="75" height="16">AVC Profile</td>
+
+<td width="75">Resolution</td>
+
+<td width="75">Bitrate (kbps)</td>
+
+<td width="75">SPS ID</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">320x180</td>
+
+<td width="75">48</td>
+
+<td width="75">0</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">320x180</td>
+
+<td width="75">128</td>
+
+<td width="75">1</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">640x360</td>
+
+<td width="75">96</td>
+
+<td width="75">2</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">640x360</td>
+
+<td width="75">192</td>
+
+<td width="75">3</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">1280x720</td>
+
+<td width="75">192</td>
+
+<td width="75">4</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">1280x720</td>
+
+<td width="75">512</td>
+
+<td width="75">5</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">1920x1080</td>
+
+<td width="75">384</td>
+
+<td width="75">6</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">Baseline</td>
+
+<td width="75">1920x1080</td>
+
+<td width="75">512</td>
+
+<td width="75">7</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">320x180</td>
+
+<td width="75">40</td>
+
+<td width="75">4</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">320x180</td>
+
+<td width="75">112</td>
+
+<td width="75">5</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">640x360</td>
+
+<td width="75">80</td>
+
+<td width="75">6</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">640x360</td>
+
+<td width="75">160</td>
+
+<td width="75">7</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">1280x720</td>
+
+<td width="75">160</td>
+
+<td width="75">8</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">1280x720</td>
+
+<td width="75">448</td>
+
+<td width="75">9</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">1920x1080</td>
+
+<td width="75">320</td>
+
+<td width="75">10</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">OpenGOP</td>
+
+<td width="75">1920x1080</td>
+
+<td width="75">640</td>
+
+<td width="75">11</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">320x180</td>
+
+<td width="75">64</td>
+
+<td width="75">8</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">320x180</td>
+
+<td width="75">160</td>
+
+<td width="75">9</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">640x360</td>
+
+<td width="75">128</td>
+
+<td width="75">10</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">640x360</td>
+
+<td width="75">224</td>
+
+<td width="75">11</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">1280x720</td>
+
+<td width="75">224</td>
+
+<td width="75">12</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">1280x720</td>
+
+<td width="75">576</td>
+
+<td width="75">13</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">1920x1080</td>
+
+<td width="75">448</td>
+
+<td width="75">14</td>
+
+</tr>
+
+<tr>
+
+<td width="75" height="16">GDR</td>
+
+<td width="75">1920x1080</td>
+
+<td width="75">896</td>
+
+<td width="75">15</td>
+
+</tr>
+
+</tbody>
+
+</table>    
 
 # ISO File Format Sequences
 
@@ -311,4 +424,4 @@ To generate these DASH sequences, several open-source software tools have been u
 *   GPAC/MP42TS \[REV3926\] for Transport Stream packaging,
 *   GPAC/MP4Box \[REV3926\] for ISOBMF packaging, MPD generation and DASH segmentation (TS and ISOFF).
 
-For more info on DASH generation, see [this post](https://gpac.wp.imt.fr/2012/02/01/dash-support/ "DASH Streaming Support").
+For more info on DASH generation, see [[DASH Support in MP4Box]].

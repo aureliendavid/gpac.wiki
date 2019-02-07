@@ -6,7 +6,7 @@ For more details on what is DASH and HTTP streaming, please refer to [[this post
 
 **`-dash Duration`** : enables DASH segmentation of input files with the given segment duration. For onDemand profile, where each media presentation is a single segment, this option sets the duration of a subsegment.
 
-**`-dash-live[=File] DUR`** generates a live DASH session using dur segment duration, optionnally writing live context to F. MP4Box will run the live session until \\'q\\' is pressed or a fatal error occurs.
+**`-dash-live[=File] DUR`** generates a live DASH session using dur segment duration, optionnally writing live context to F. MP4Box will run the live session until `q` is pressed or a fatal error occurs.
 
 **`-ddbg-live[=File] DUR`** same as -dash-live without time regulation for debug purposes.
 
