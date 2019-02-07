@@ -1,4 +1,10 @@
-MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specification (ISO/IEC 23001-7:2016), including latest pattern encryption tools introduced in the standard. In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all informations about crypto/DRM system and the informations needed to encrypt a given track, hereafter refered as `drm_file`. Sample files are available at [gpac/tests/media/encryption/](https://github.com/gpac/gpac/tree/master/tests/media/encryption) The file is an XML with the following syntax:
+[**HOME**](Home) » [**MP4Box**](MP4Box) » [**Encryption**](Encryption-Introduction) » Common Encryption
+
+MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specification (ISO/IEC 23001-7:2016), including latest pattern encryption tools introduced in the standard. 
+
+In order to encrypt or decrypt an MP4 file, MP4Box will need a side file containing all informations about crypto/DRM system and the informations needed to encrypt a given track, hereafter refered as `drm_file`. Sample files are available at [gpac/tests/media/encryption/](https://github.com/gpac/gpac/tree/master/tests/media/encryption) 
+
+The file is an XML with the following syntax:
 
 ## XML Syntax
 
@@ -67,9 +73,7 @@ MP4Box is able to encrypt and decrypt ISOBMFF files according to CENC specificat
 *   `constant_IV` : constant IV used for all samples in cbcs pattern encryption mode. If IV\_size is set, constant IV is ignored and each sample has a dedicated IV.  If the scheme type does not use constant IV and `first_IV` attribute is not present, this will be used as the first IV.
 *   `encryptSliceHeader`: enables old behaviour for cenc scheme for AVC in avc1 mode, for which slice headers (and other nal such as SEI) can be encrypted.
 *   `clear_bytes`: number of bytes to leave in the clear for non NAL-based tracks. Only used in cbcs mode.
-*   `blockAlign`: for 'cenc' scheme, enforces block alignment (multiple of 16 bytes) for encrypted part of subsamples to avoid
-    
-    partial cipher blocks at the end of subsamples. The possible values are:
+*   `blockAlign`: for 'cenc' scheme, enforces block alignment (multiple of 16 bytes) for encrypted part of subsamples to avoid partial cipher blocks at the end of subsamples. The possible values are:
     
     *   **always**: always perform block alignment, even if resulting sample is not encrypted
     *   **disable**: never perform block alignment
@@ -116,7 +120,9 @@ In the above XML, the `BS` element from NHML syntax is used to describe what nee
 *   8 byte string prefixed with a length size on 8 bits
 *   two keys on 128 bits each
 
-For more information on what is supported by the `BS` element, check the [NHML documentation](https://gpac.wp.imt.fr/mp4box/media-import/nhml-format/#NHMLBS "NHML Format"). Another example `drm_file_2_drms.xml `shows how to use 2 DRM Systems:
+For more information on what is supported by the `BS` element, check the [[NHML documentation|NHML Format]]. 
+
+Another example `drm_file_2_drms.xml` shows how to use 2 DRM Systems:
 
 ## drm\_file\_2\_drms.xml
 

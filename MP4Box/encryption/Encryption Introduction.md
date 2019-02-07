@@ -1,3 +1,5 @@
+[**HOME**](Home) » [**MP4Box**](MP4Box) » Encryption Introduction
+
 MP4Box can be used to encrypt or decrypt media streams in a more or less format-agnostic manner, according to the Common Encryption, ISMA E&A and OMA DRM 2.0 specifications. An XML language is used by MP4Box to get/set the encryption parameters.
 
 As of version 0.2.4, GPAC supports the ISMA E&A specification, better known as ISMACryp. This specification provides reliable transmission of encrypted media data with key signaling and cryptographic resynchronization in case of packet loss or random access.
@@ -14,6 +16,6 @@ One interesting feature of the CENC and ISMACryp specifications is that they all
 
 If you are familiar with MPEG-4 IPMPX specification, you must be aware that this selective encryption is different from IPMP-X one: in CENC or ISMACryp, selective encryption means whether or not a sample is encrypted while in IPMP-X selective encryption usually means whether specific bitstream syntax elements (motion vectors, DCT, audio codewords, etc) are encrypted or not.
 
-Another interesting feature of CENC and ISMACryp is the possibility to `roll` keys, eg have more than one key needed for stream decryption: sample-based synchronization of keys and media are provided in both specificvations. GPAC does not currently support usage of multiple keys in ISMACryp, only one key can be used in the stream lifetime.
+Another interesting feature of CENC and ISMACryp is the possibility to `roll` keys, eg have more than one key needed for stream decryption: sample-based synchronization of keys and media are provided in both specifications. GPAC does not currently support usage of multiple keys in ISMACryp, only one key can be used in the stream lifetime.
 
-`Note`: Usage of ISMACryp with MPEG-4 AVC/H264 video in GPAC is only supported as of version 0.4.4
+_Note_: Usage of ISMACryp with MPEG-4 AVC/H264 video in GPAC is only supported as of version 0.4.4
