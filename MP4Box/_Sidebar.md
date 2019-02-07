@@ -49,7 +49,7 @@
 [[NHML Format]]  
 [[SVC|SVC Support in MP4Box]]  
 [[HEVC|MPEG-HEVC Support in GPAC]]  
-[[HEIF|]]  
+[[HEIF|GPAC support for HEIF]]  
 
 
  
