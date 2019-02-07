@@ -68,7 +68,7 @@ fontNode
 
 *   AVI, MPEG: syntax `src_filename` if only one video in movie, otherwise `src_filename#audio`, `src_filename#video`.
 *   MP3, AAC-ADTS, JPG, PNG, SRT, SUB: syntax `src_filename`.
-*   [[NHNT|NHMT Format]]: syntax `src_filename` where fileName is either the ".nhnt" or the ".media" file of the NHNT source.
+*   [[NHNT|NHNT Format]]: syntax `src_filename` where fileName is either the ".nhnt" or the ".media" file of the NHNT source.
 *   [[NHML|NHML Format]]: fileName must be the NHML source file.
 *   IsoMedia (MP4/3GP): syntax `src_filename` if only one track in file, `src_filename#trackID` where TrackID is the ID of the track to import from `src_filename`.
 

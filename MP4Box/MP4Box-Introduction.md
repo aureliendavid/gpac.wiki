@@ -10,7 +10,7 @@ In short, MP4Box can be used:
 *   for encoding/decoding presentation languages like MPEG-4 XMT or W3C SVG into/from binary formats like MPEG-4 BIFS or LASeR,
 *   for performing encryption of streams
 *   for attaching metadata to individual streams or to the whole ISO file to produce MPEG-21 compliant or hybrid MPEG-4/MPEG-21 files
-*   for preparation of [HTTP Adaptive Streaming](https://gpac.wp.imt.fr/mp4box/dash/ "DASH") content,
+*   for preparation of [[HTTP Adaptive Streaming|DASH Introduction]] content,
 *   and packaging and tagging the result for streaming, download and playback on different devices (e.g. phones, tablets) or for different software (e.g. iTunes).
 
 It is widely used: by the [video community](http://www.doom9.org), by many cloud infrastructures for preparation of multimedia files for playback, especially for iTunes/iOS and PlayStation, and by academics.
@@ -49,7 +49,7 @@ MP4Box can be used to prepare files for different delivery protocols, mainly HTT
 
     <pre class="">MP4Box -hint file.mp4</pre>
 
-*   To prepare for adaptive streaming (MPEG-DASH), the following instruction will create the DASH manifest and associated files. For more information on DASH see [this post](https://gpac.wp.imt.fr/2012/02/01/dash-support/):
+*   To prepare for adaptive streaming (MPEG-DASH), the following instruction will create the DASH manifest and associated files. For more information on DASH see [[this page|DASH Support in MP4Box]]:
 
     <pre class="">MP4Box -dash 1000 file.mp4</pre>
 

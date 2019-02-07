@@ -6,7 +6,7 @@ We will now review the syntax of MPEG-4 scene commands in both BT and XMT-A form
 
 ## Command declaration
 
-###BT format
+### BT format
 
 ```
 RAP AT time IN esID { .... }
@@ -15,7 +15,7 @@ RAP AT time IN esID { .... }
 `RAP` and `IN esID` can be omitted most of the time.
 
 
-###XMT format
+### XMT format
 
 ```
 <par begin="time" atES_ID="esID" isRAP="yes" > ... </par>
@@ -25,21 +25,21 @@ RAP AT time IN esID { .... }
 
 ## Replacing a simple field
 
-###BT format
+### BT format
 ```
 REPLACE nodeName.fieldName BY newValue
 ```
-###XMT format
+### XMT format
 ```
 <Replace atNode="nodeName" atField="fieldName" value="newValue" />
 ```
 ## Replacing a SFNode field
 
-###BT format
+### BT format
 ```
 REPLACE nodeName.fieldName BY NodeDeclaration {... }
 ```
-###XMT format
+### XMT format
 ```
 <Replace atNode="nodeName" atField="fieldName" >
 <NodeXXX />
@@ -49,11 +49,11 @@ Note that the new node can be DEF'ed, or that a null node may be specified (`NUL
 
 ## Replacing a value in a multiple field
 
-###BT format
+### BT format
 ```
 REPLACE nodeName.fieldName[idx] BY newValue
 ```
-###XMT format
+### XMT format
 ```
 <Replace atNode="nodeName" atField="fieldName" position="idx" value="newValue" />
 ```
@@ -61,14 +61,14 @@ For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'. Replacemen
 
 ## Replacing a multiple field
 
-###BT format
+### BT format
 ```
 REPLACE nodeName.fieldName BY [value1 ... valueN]
 ```
 ```
 REPLACE nodeName.fieldName BY [Node { ... } ... Node { ... }]
 ```
-###XMT format
+### XMT format
 ```
 <Replace atNode="nodeName" atField="fieldName" value="value1 ... valueN" />
 ```
@@ -82,14 +82,14 @@ Replacement of a node in an MFNode field is the combinaison of both syntax
 
 ## Deleting a node
 
-###BT format
+### BT format
 ```
 DELETE nodeName
 ```
 ```
 DELETE nodeName.fieldName
 ```
-###XMT format
+### XMT format
 ```
 <Delete atNode="nodeName" />
 ```
@@ -98,11 +98,11 @@ DELETE nodeName.fieldName
 ```
 ## Deleting a value in a multiple field
 
-###BT format
+### BT format
 ```
 DELETE nodeName.fieldName[idx]
 ```
-###XMT format
+### XMT format
 ```
 <Delete atNode="nodeName" atField="fieldName" position="idx" />
 ```
@@ -110,14 +110,14 @@ For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'.
 
 ## Inserting a simple value in a multiple field
 
-###BT format
+### BT format
 ```
 INSERT AT nodeName.fieldName[idx] newValue
 ```
 ```
 APPEND TO nodeName.fieldName newValue
 ```
-###XMT format
+### XMT format
 ```
 <Insert atNode="nodeName" atField="fieldName" position="idx" value="newValue" />
 ```
@@ -125,14 +125,14 @@ For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'.
 
 ## Inserting a node in a node list field
 
-###BT format
+### BT format
 ```
 INSERT AT nodeName.fieldName[idx] Node { }
 ```
 ```
 APPEND TO nodeName.fieldName Node { }
 ```
-###XMT format
+### XMT format
 ```
 <Insert atNode="nodeName" atField="fieldName" position="idx" >
 <NodeXXX>...</NodeXXX>
@@ -142,11 +142,11 @@ For XMT-A, `idx` can also take the special values 'BEGIN' and 'END'.
 
 ## Replacing a route
 
-###BT format
+### BT format
 ```
 REPLACE ROUTE routeName BY nodeName1.fieldName1 TO nodeName2.fieldName2
 ```
-###XMT format
+### XMT format
 ```
 <Replace atRoute="routeName">
 <ROUTE fromNode="nodeName1" fromfield="fieldName1" toNode="nodeName2" toField="fieldName2" />
@@ -154,11 +154,11 @@ REPLACE ROUTE routeName BY nodeName1.fieldName1 TO nodeName2.fieldName2
 ```
 ## Inserting a route
 
-###BT format
+### BT format
 ```
 INSERT ROUTE nodeName1.fieldName1 TO nodeName2.fieldName2
 ```
-###XMT format
+### XMT format
 ```
 <Insert>
 <ROUTE fromNode="nodeName1" fromfield="fieldName1" toNode="nodeName2" toField="fieldName2" />
