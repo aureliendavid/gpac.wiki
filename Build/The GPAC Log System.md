@@ -27,7 +27,7 @@ Concrete examples are given further in this article.
 
 # Available Tools
 
-```c
+```
 GF_LOG_CORE      (core)     : log message from the core library
                               (init, threads, network calls, etc)
 GF_LOG_CODING    (coding)   : log message from a raw media parser
@@ -73,7 +73,7 @@ GF_LOG_ALL       (all)      : all previously listed logs
 
 # Available Levels
 
-```c
+```
 GF_LOG_QUIET   (quiet)  : disable all Log message
 GF_LOG_ERROR   (error)  : log message describes an error
 GF_LOG_WARNING (warning): log message describes a warning
@@ -141,8 +141,8 @@ GF_LOG(GF_LOG_LEVEL, GF_LOG_TOOL, (MESSAGE));
 
 Where:
 
-*   `GF\_LOG\_LEVEL` belongs to the level list above (`GF_LOG_QUIET`, ..., `GF_LOG_DEBUG`)
-*   `GF\_LOG\_TOOL` belongs to the tool list above (`GF_LOG_CORE`, ..., `GF_LOG_CONSOLE`)
+*   `GF_LOG_LEVEL` belongs to the level list above (`GF_LOG_QUIET`, ..., `GF_LOG_DEBUG`)
+*   `GF_LOG_TOOL` belongs to the tool list above (`GF_LOG_CORE`, ..., `GF_LOG_CONSOLE`)
 *   `(MESSAGE)`: a message contained between parentheses and with the same formatting as `printf`.
 
 For example:
@@ -189,7 +189,7 @@ void gf_log_set_tool_level(u32 tool, u32 level);
 
 You simply need to call `gf_log_set_callback()` with your own log function. The type of the function is given as below:
 
-```
+```c
 typedef void (*gf_log_cbk)(void *cbck, u32 log_level, u32 log_tool,
               const char* fmt, va_list vlist);
 ```
