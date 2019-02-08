@@ -72,7 +72,7 @@ REPLACE nodeName.fieldName BY [Node { ... } ... Node { ... }]
 ```xml
 <Replace atNode="nodeName" atField="fieldName" value="value1 ... valueN" />
 ```
-```
+```xml
 <Replace atNode="nodeName" atField="fieldName" >
 <NodeXXX>...</NodeXXX>
 <NodeXXX>...</NodeXXX>
@@ -93,7 +93,7 @@ DELETE nodeName.fieldName
 ```xml
 <Delete atNode="nodeName" />
 ```
-```
+```xml
 <Delete atNode="nodeName" atField="fieldName" />
 ```
 ## Deleting a value in a multiple field
