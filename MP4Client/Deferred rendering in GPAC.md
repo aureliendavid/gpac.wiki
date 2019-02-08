@@ -6,8 +6,10 @@ To enable this mode, you need to modify the GPAC configuration file (i.e. GPAC.c
 
 Below is a video showing the rendering by GPAC of an SVG animation.
 
-<video src="https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer-avc.mp4" poster="https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer.png" width="480" height="360" />
+[![](https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer.png)](https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer-avc.mp4)
 
 The next video shows the same SVG animation being rendered in defer-debug mode. You can see that since only the triangle moves, only the triangle and its surroundings need to be redrawn.
 
-<video src="https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer-avc-debug.mp4" poster="https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer-debug.png" width="480" height="360 />
+[![](https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer-debug.png)](https://gpac.wp.imt.fr/files/2013/03/animate-elem-04-t-defer-avc-debug.mp4)
+
+
