@@ -1,4 +1,4 @@
-`Updated May 13th 2016`
+[**HOME**](Home) » [**Build**](Build-Introduction) » Linux
 
 # Introduction
 
@@ -11,12 +11,6 @@ sudo apt-get install git
 git clone https://github.com/gpac/gpac.git
 ```
 
-**Deprecated** ([not updated since 2014](https://gpac.io/2014/11/21/gpac-is-now-on-github/)):
-
-```
-sudo apt-get install subversion
-svn co svn://svn.code.sf.net/p/gpac/code/trunk/gpac gpac
-```
 
 ## Get the dependencies
 
@@ -28,17 +22,19 @@ The instructions differ depending on the linux distribution.
 sudo apt-get install zlib1g-dev xulrunner-1.9.2-dev libfreetype6-dev libjpeg62-dev libpng12-dev libopenjpeg-dev libmad0-dev libfaad-dev libogg-dev libvorbis-dev libtheora-dev liba52-0.7.4-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libxv-dev x11proto-video-dev libgl1-mesa-dev x11proto-gl-dev linux-sound-base libxvidcore-dev libwxbase2.8-dev libwxgtk2.8-dev wx2.8-headers libssl-dev libjack-dev libasound2-dev libpulse-dev libsdl1.2-dev dvb-apps libavcodec-extra-53 libavdevice-dev
 ```
 
-Modify the file /etc/ld.so.conf (you must be in the sudoers list), to help GPAC find Mozilla JavaScript dynamic library, by adding the line at the beginning of the file:
+Modify the file `/etc/ld.so.conf` (you must be in the sudoers list), to help GPAC find Mozilla JavaScript dynamic library, by adding the line at the beginning of the file:
 
 ```
 /usr/lib/xulrunner-1.9.2.16/
 ```
 
-**Note:**Inserting the line at the end of the file may result in broken libxul dependencies since firefox 11 and the introduction of libssl3 in mozilla's build. **Note:**Ubuntu may update the xulrunner packages. Replace 1.9.2.16 by whatever your xulrunner version is.
+**Note:** Inserting the line at the end of the file may result in broken libxul dependencies since firefox 11 and the introduction of libssl3 in mozilla's build. 
+
+**Note:** Ubuntu may update the xulrunner packages. Replace 1.9.2.16 by whatever your xulrunner version is.
 
 ### Ubuntu 11.10
 
-Compared to Ubuntu 10.10, the xulrunner-dev package must be replaced by firefox-dev. Modify the file /etc/ld.so.conf setting
+Compared to Ubuntu 10.10, the xulrunner-dev package must be replaced by firefox-dev. Modify the file `/etc/ld.so.conf` setting
 
 ```
 /usr/lib/firefox-7.0.1
@@ -70,7 +66,13 @@ apt-get install pkg-config g++ zlib1g-dev xulrunner-dev libfreetype6-dev libjpeg
 
 ### Other Unix distros
 
-Note: we provide [specific build instructions to build on MacOS X](https://gpac.wp.imt.fr/2011/05/02/compiling-gpac-for-macos-x/ "Compiling GPAC for MacOS X"). If the FFmpeg packages lead to errors, consider rebuilding with [Zenbuild](https://github.com/gpac/zenbuild) or [other scripts](https://gist.github.com/xdamman/e4f713c8cd1a389a5917#file-install_ffmpeg_ubuntu-sh). We provide the extra libs as an [zip package. Download it](https://sourceforge.net/p/gpac/code/HEAD/tree/trunk/gpac_extra_libs/gpac_extra_libs.zip) and run the compile.sh script. If you encounter an issue, [please report a bug](https://gpac.wp.imt.fr/2013/07/16/how-to-file-a-bug-properly/ "How to file a bug properly").
+**Note:** we provide [[specific build instructions to build on MacOS X|Compiling GPAC for MacOS X]]. 
+
+If the FFmpeg packages lead to errors, consider rebuilding with [Zenbuild](https://github.com/gpac/zenbuild) or [other scripts](https://gist.github.com/xdamman/e4f713c8cd1a389a5917#file-install_ffmpeg_ubuntu-sh). 
+
+We provide the extra libs as an [zip package. Download it](https://sourceforge.net/p/gpac/code/HEAD/tree/trunk/gpac_extra_libs/gpac_extra_libs.zip) and run the `compile.sh` script. 
+
+If you encounter an issue, [please report a bug](https://gpac.wp.imt.fr/2013/07/16/how-to-file-a-bug-properly/ "How to file a bug properly").
 
 ## Compilation
 
@@ -81,4 +83,5 @@ make
 sudo make install
 ```
 
-Now you should be able to run MP4Box, MP4Client and all other apps.
+Now you should be able to run `MP4Box`, `MP4Client` and all other apps.
+
