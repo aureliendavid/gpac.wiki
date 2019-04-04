@@ -30,13 +30,13 @@ It might be called something else depending on your version of Visual Studio. Th
 ```
 
 <a name="toolset"></a>
-You can ajust the parameters: 
+You can adjust the parameters: 
  - `/p:Platform=x64`: Change to `/p:Platform=Win32` to get a 32 bits build
  - `/p:PlatformToolset=v140` and `/p:WindowsTargetPlatformVersion=8.1`: Change this depending on your Visual Studio version and the Windows SDK version you have installed. 
  
  You can find out what versions you have by opening the gpac.sln solution in Visual Studio, opening the property page of one the project, and checking the "Platform Toolset" and "Windows SDK Version" fields. 
 
- Alternatively, you can build with the Visual Studio GUI. If needed, use the "Retarget Solution" function (by right-clicking on the solution in the Solution Explorer) to ajust the Windows SDK version. 
+ Alternatively, you can build with the Visual Studio GUI. If needed, use the "Retarget Solution" function (by right-clicking on the solution in the Solution Explorer) to adjust the Windows SDK version. 
 
 4. The binary `MP4Box.exe` will be `bin\x64\Release - MP4Box_only`
 
@@ -61,7 +61,7 @@ Let's take it step by step. To keep things clear, let's call your main working d
 <GPAC_ROOT_DIR>\deps_windows > git submodule update --init --recursive --force --checkout
 ```
 
-Naming the main gpac source repo `gpac_public` is important because some subsequent scripts will have this name hardcoded. (If you don't want to do that, you can find instances of "gpac_public" in the deps_windows repo and replace them with whatever your set up is.)
+Naming the main gpac source repo `gpac_public` is important because some subsequent scripts will have this name hard-coded. (If you don't want to do that, you can find instances of "gpac_public" in the deps_windows repo and replace them with whatever your set up is.)
 
 ## Building dependencies
 
@@ -88,7 +88,7 @@ There might be other ways (like using MinGW/MSYS2), but the way explained here s
 
 Make sure to have at least these cygwin packages installed: `yasm, pkg-config, make`. 
 
-We'll assume that cygwin is intalled in `C:\cygwin64`. If you installed it elsewhere, update the next steps accordingly. 
+We'll assume that cygwin is installed in `C:\cygwin64`. If you installed it elsewhere, update the next steps accordingly. 
 
 2. From a windows command prompt (cmd), run: 
 
@@ -104,7 +104,7 @@ The arguments are, in order:
    * `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` should also work with VS 2017
  - **`<PATH_TO_CYGWIN_BASH>`**: if the cygwin bash is in your PATH, you can remove this argument. 
 
-## Copying dependecies
+## Copying dependencies
 
 To run this script properly, you will have to have the `wget` and `unzip` commands available in your `PATH`. 
 
