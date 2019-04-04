@@ -82,7 +82,7 @@ The convention of calling the main gpac repo `gpac_public` here is quite importa
 If all went well, you should see some libs have been copied over to the gpac repo. It should look something like this: 
 
 ```bash
-<GPAC_ROOT_DIR>/deps_unix$ ls -la ../gpac_public/extra_lib/lib/gcc/
+<GPAC_ROOT_DIR>/deps_unix$ ls -l ../gpac_public/extra_lib/lib/gcc/
 total 26836
 -rw-r--r-- 1 adavid adavid 3160120 Apr  1 14:10 libavcap.a
 -rw-r--r-- 1 adavid adavid  329528 Apr  1 14:09 libaxTLS.a

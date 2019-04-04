@@ -1,6 +1,6 @@
 [**HOME**](Home) » [**Build**](Build-Introduction) » OSX
 
-Since the OSX build is essentially the same as the Linux build, this doc will be succinct. Please refer to the [Linux build guide](build-gpac-linux) for further details. 
+Since the OSX build is essentially the same as the Linux build, this doc will be succinct. Please refer to the [Linux build guide](GPAC-Build-Guide-for-Linux) for further details. 
 
 
 # MP4Box only

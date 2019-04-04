@@ -3,11 +3,11 @@
 
 **Building**
 
-[[Windows|build-gpac-windows]]      
-[[Linux|build-gpac-linux]]      
-[[OSX|build-gpac-osx]]      
-[[iOS|build-gpac-ios]]      
-[[Android|build-gpac-android]]      
+[[Windows|GPAC Build Guide for Windows]]      
+[[Linux|GPAC Build Guide for Linux]]      
+[[OSX|GPAC Build Guide for OSX]]      
+[[iOS|GPAC Build Guide for iOS]]      
+[[Android|GPAC Build Guide for Android]]      
       
 
 **Old Build Docs**
