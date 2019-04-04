@@ -14,7 +14,7 @@ To build only the MP4Box command line utility, you will need to:
 
 1. Get the source
 
-```
+```batch
 git clone https://github.com/gpac/gpac gpac_public
 ```
 
@@ -92,7 +92,7 @@ We'll assume that cygwin is installed in `C:\cygwin64`. If you installed it else
 
 2. From a windows command prompt (cmd), run: 
 
-```
+```batch
 <GPAC_ROOT_DIR>\deps_windows > build_openhevc.bat x64 "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" "C:\cygwin64\bin\bash.exe"
 ```
 
@@ -112,7 +112,7 @@ You can get them here: http://gnuwin32.sourceforge.net/packages.html. Just downl
 
 Then run: 
 
-```
+```batch
 <GPAC_ROOT_DIR>\deps_windows > CopyLibs2Public.bat all
 ```
 
@@ -120,7 +120,7 @@ Then run:
 
 Now that all dependencies have been set up, we can be build GPAC proper by simply running, inside a Developer Command Prompt:
 
-```
+```batch
 <GPAC_ROOT_DIR>\gpac_public\build\msvc14 > msbuild.exe gpac.sln /maxcpucount /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v140 /p:WindowsTargetPlatformVersion=8.1
 ```
 
@@ -129,7 +129,7 @@ See the [previous remarks about how to adjust the toolset options](#toolset).
 Of course you can also open the `gpac.sln` solution in the Visual Studio GUI and build/debug from there. 
 
 The binaries will be in 
-```
+```batch
 <GPAC_ROOT_DIR>\gpac_public\bin\<PLATFORM>\<CONFIGURATION>
 ```
 (e.g. `<GPAC_ROOT_DIR>\gpac_public\bin\x64\Release`)
@@ -143,7 +143,7 @@ If you want to generate your own GPAC installer, you will first need to install 
 
 You can then run:
 
-```
+```batch
 <GPAC_ROOT_DIR>\gpac_public > generate_installer.bat x64
 ```
 
