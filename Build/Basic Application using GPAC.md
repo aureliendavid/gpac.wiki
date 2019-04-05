@@ -137,7 +137,7 @@ int main (int argc, char **argv)
 
 ### File Include 
 
-To create and use a terminal, `include/gpac/terminal.h` file needs to be included. It contains all terminal prototypes.
+To create and use a terminal, `include/gpac/terminal.h` file needs to be included. It contains all terminal prototypes.  
 If GPAC is installed on a LINUX distribution, the file `config.h`, present in the GPAC folder, is no more needed. Instead, the file gpac/configuration.h has to be included (like in WIN32 applications). 
 
 ### Variables
