@@ -64,10 +64,9 @@ libgpac_static.a
 MP4Box
 
 
-$ ./binaries/gpac -version
+$ ./binaries/gpac
 
 Refreshing all options registry, this may take some time ... done
-Nothing to do, check usage "gpac -h"
 gpac - GPAC command line filter engine - version 2.3-DEV-rev351-gba47abf5a-docker
 (c) 2000-2023 Telecom Paris distributed under LGPL v2.1+ - http://gpac.io
         MINI build (encoders, decoders, audio and video output disabled)
@@ -86,7 +85,7 @@ Once you have a gpac image, you can run commands directly inside of a container.
 Examples: 
 
 ```bash
-$ docker run aureliendavid/gpac-ubuntu MP4Box -version
+$ docker run --rm aureliendavid/gpac-ubuntu MP4Box -version
 
 [core] Creating default credential key in /root/.gpac/creds.key, use -cred=PATH/TO_FILE to overwrite
 MP4Box - GPAC version 2.3-DEV-rev345-gc7c404d8f-master
@@ -100,7 +99,7 @@ GPAC Configuration: --host=x86_64-linux-gnu --prefix=/usr --build=x86_64-linux-g
 Features: GPAC_CONFIG_LINUX GPAC_64_BITS GPAC_HAS_IPV6 GPAC_HAS_SSL GPAC_HAS_SOCK_UN GPAC_MINIMAL_ODF GPAC_HAS_QJS GPAC_HAS_FAAD GPAC_HAS_MAD GPAC_HAS_LIBA52 GPAC_HAS_JPEG GPAC_HAS_PNG GPAC_HAS_FFMPEG GPAC_HAS_OPENSVC GPAC_HAS_OPENHEVC GPAC_HAS_THEORA GPAC_HAS_VORBIS GPAC_HAS_LINUX_DVB  
 
 
-$ docker run aureliendavid/gpac-ubuntu gpac -i http://download.tsi.telecom-paristech.fr/gpac/gpac_test_suite/mp4/counter_video_360.mp4 inspect
+$ docker run --rm aureliendavid/gpac-ubuntu gpac -i http://download.tsi.telecom-paristech.fr/gpac/gpac_test_suite/mp4/counter_video_360.mp4 inspect
 
 [core] Creating default credential key in /root/.gpac/creds.key, use -cred=PATH/TO_FILE to overwrite
 Refreshing all options registry, this may take some time ... done
@@ -109,7 +108,7 @@ PID 1 video duration 10:00.000 timescale 25000 640x360 fps 25 SAR 1/1 193 kbps 1
 
 
 # map a local folder to the container to read/write
-$ docker run -v ./vids:/vids aureliendavid/gpac-ubuntu gpac -i /vids/counter_video_360.mp4 -o /vids/test.mpd
+$ docker run --rm -v ./vids:/vids aureliendavid/gpac-ubuntu gpac -i /vids/counter_video_360.mp4 -o /vids/test.mpd
 $ cat vids/test.mpd
 
 <?xml version="1.0"?>
