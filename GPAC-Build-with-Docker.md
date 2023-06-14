@@ -11,8 +11,8 @@ Pre-requisite: a working [Docker](https://www.docker.com/) installation.
 
 We provide two types of resources depending on your use case. 
 
-1. A [Dockerfile]() if you want to build your own image
-2. A [Docker Hub image]() if you only want to use gpac
+1. A [Dockerfile](https://github.com/aureliendavid/gpac/blob/docker/build/docker/ubuntu.Dockerfile) if you want to build your own image
+2. A [Docker Hub image](https://hub.docker.com/r/aureliendavid/gpac-ubuntu/tags) if you only want to use gpac
 
 ## Build your own image
 
@@ -56,13 +56,16 @@ $ docker cp dummy:/gpac/binaries .
 $ docker rm dummy
 
 $ ls -1 binaries/
+
 gpac
 gpac_2.3-DEV-rev351-gba47abf5a-docker_amd64.deb
 libgpac-dev_2.3-DEV-rev351-gba47abf5a-docker_amd64.deb
 libgpac_static.a
 MP4Box
 
+
 $ ./binaries/gpac -version
+
 Refreshing all options registry, this may take some time ... done
 Nothing to do, check usage "gpac -h"
 gpac - GPAC command line filter engine - version 2.3-DEV-rev351-gba47abf5a-docker
@@ -84,6 +87,7 @@ Examples:
 
 ```bash
 $ docker run aureliendavid/gpac-ubuntu MP4Box -version
+
 [core] Creating default credential key in /root/.gpac/creds.key, use -cred=PATH/TO_FILE to overwrite
 MP4Box - GPAC version 2.3-DEV-rev345-gc7c404d8f-master
 (c) 2000-2023 Telecom Paris distributed under LGPL v2.1+ - http://gpac.io
@@ -97,14 +101,17 @@ Features: GPAC_CONFIG_LINUX GPAC_64_BITS GPAC_HAS_IPV6 GPAC_HAS_SSL GPAC_HAS_SOC
 
 
 $ docker run aureliendavid/gpac-ubuntu gpac -i http://download.tsi.telecom-paristech.fr/gpac/gpac_test_suite/mp4/counter_video_360.mp4 inspect
+
 [core] Creating default credential key in /root/.gpac/creds.key, use -cred=PATH/TO_FILE to overwrite
 Refreshing all options registry, this may take some time ... done
 PID 1 video duration 10:00.000 timescale 25000 640x360 fps 25 SAR 1/1 193 kbps 15000 frames codec avc1.42C01E AVC|H264 PL Baseline@3 YUV 4:2:0 8 bpp
 
 
+
 # map a local folder to the container to read/write
 $ docker run -v ./vids:/vids aureliendavid/gpac-ubuntu gpac -i /vids/counter_video_360.mp4 -o /vids/test.mpd
 $ cat vids/test.mpd
+
 <?xml version="1.0"?>
 <!-- MPD file Generated with GPAC version 2.3-DEV-rev345-gc7c404d8f-master at 2023-06-14T14:22:59.640Z -->
 <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" minBufferTime="PT1.000S" type="static" mediaPresentationDuration="PT0H10M0.000S" maxSegmentDuration="PT0H0M1.000S" profiles="urn:mpeg:dash:profile:full:2011">
@@ -131,8 +138,10 @@ Finally you can simply run a container and use it as an environement where you c
 
 ```bash
 $ docker run -it aureliendavid/gpac-ubuntu bash
+
 root@6610e278322e:/gpac/gpac_public# make distclean && ./configure --enable-debug && make -j && make install
 root@6610e278322e:/gpac/gpac_public# MP4Box -version
+
 MP4Box - GPAC version 2.3-DEV-rev351-gba47abf5a-docker
 (c) 2000-2023 Telecom Paris distributed under LGPL v2.1+ - http://gpac.io
 
