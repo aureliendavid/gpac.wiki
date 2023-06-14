@@ -8,6 +8,7 @@
 [[OSX|GPAC Build Guide for OSX]]      
 [[iOS|GPAC Build Guide for iOS]]      
 [[Android|GPAC Build Guide for Android]]      
+[[Docker|GPAC Build with Docker]]      
       
 
 **Old Build Docs**
